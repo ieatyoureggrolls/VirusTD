@@ -2,8 +2,14 @@
 
 <!-- The  style="grid-template-columns: repeat(@Width, 48px) tells css to make the width of all cells 48px, as well as make the cells appear in a grid format -->
 <div class="map-controls">
-    <input @bind="mapName" placeholder="Map name" />
-    <button @onclick="() => SaveAsync(mapName)">Save</button>
+    <select @bind="@mapName">
+    <option value="">-- Select Map --</option>
+        @foreach (var map in mapList)
+        {
+            <option value="@map.Name">@map.Name</option>
+        }
+</select>
+    
     <button @onclick="() => LoadAsync(mapName)">Load</button>
 </div>
 
@@ -16,5 +22,5 @@
 </div>
 
 @code {
-    
+
 }

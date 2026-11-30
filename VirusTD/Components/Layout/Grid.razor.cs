@@ -20,15 +20,32 @@ namespace VirusTD.Components.Layout
 
         //is a property because it relies on an Inject
         private string mapDirectory => Path.Combine(Env.ContentRootPath, "Maps");
-        string mapName;
+        string mapName = "";
+        private List<MapItem> mapList = new();
+        
 
-       
+
+
 
         //Starts when blazor creates this component
         protected override void OnInitialized()
         {
-            //BuildGrid();
+            //Gets the name of a map .csv
+            var mapsPath = Path.Combine(Env.ContentRootPath, "maps");
+            if (Directory.Exists(mapsPath))
+            {
+                mapList = Directory.GetFiles(mapsPath, "*.csv")
+                    .Select(f => new MapItem { Name = Path.GetFileNameWithoutExtension(f) })
+                    .OrderBy(m => m.Name)
+                    .ToList();
+            }
         }
+
+        public class MapItem
+        {
+            public string Name { get; set; }
+        }
+        
 
         private void BuildGrid()
         {
