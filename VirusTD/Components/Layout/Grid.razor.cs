@@ -168,28 +168,6 @@ namespace VirusTD.Components.Layout
             }
         }
 
-        public async Task<bool> SaveAsync(string name)
-        {
-            string[,] cellTypes = new string[Width, Height];
-            try
-            {
-                for (int y = 0; y < Height; y++)
-                {
-                    for (int x = 0; x < Width; x++)
-                    {
-                        cellTypes[x, y] = GridCells[x, y].Type.ToString();
-                    }
-                }
-                //Writes the lines of cell types to /Maps/name.csv
-                await File.WriteAllTextAsync(Path.Combine(mapDirectory, name + ".csv"), string.Join(",", cellTypes));
-                Debug.WriteLine("Saved");
-                return true;
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"FAILED: {ex.Message}");
-                return false;
-            }
-        }
+       
     }
 }
