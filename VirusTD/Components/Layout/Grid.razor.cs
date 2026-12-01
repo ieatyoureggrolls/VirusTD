@@ -48,18 +48,6 @@ namespace VirusTD.Components.Layout
         }
         
 
-        private void BuildGrid()
-        {
-            GridCells = new GridCell[Width, Height];
-            int id = 0;
-            for (int y = 0; y < Height; y++)
-            {
-                for (int x = 0; x < Width; x++)
-                {
-                    GridCells[x,y] = new GridCell { Id = id++, X = x, Y = y};
-                }
-            }
-        }
 
         public GridCell findCell(int x, int y)
         {
@@ -77,18 +65,7 @@ namespace VirusTD.Components.Layout
             return cellToReturn; 
         }
 
-        private void BuildGrid(CellType[] cellTypes)
-        {
-            GridCells = new GridCell[Width, Height];
-            int id = 0;
-            for (int y = 0; y < Height; y++)
-            {
-                for (int x = 0; x < Width; x++)
-                {
-                    GridCells[x, y] = new GridCell { Id = id++, X = x, Y = y, Type = cellTypes[id] };
-                }
-            }
-        }
+ 
 
 
         private void OnClickAddTower(GridCell cell)
@@ -114,6 +91,9 @@ namespace VirusTD.Components.Layout
                 case "e":
                     RemoveOccupent(cell);
                     Debug.WriteLine("Remove");
+                    break;
+                case "z":
+                    //Start/end path sequence selection
                     break;
 
             }
