@@ -38,39 +38,54 @@ namespace VirusTD.Models
         public int Cost { get; set; } = 10;
         public int Radius { get; set; } = 2;
 
-        public int LowXRange => X - Radius < 0 ? 0 : X - Radius;
-        public int HighXRange => X + Radius;
-        public int LowYRange => Y - Radius < 0 ? 0 : Y - Radius;
-        public int HighYRange => Y + Radius;
+        public int LowXRange => Math.Max(0, X - Radius);
+        public int HighXRange => Math.Min(TheGrid.GetLength(0), X + Radius);
+        public int LowYRange => Math.Max(0, Y - Radius);
+        public int HighYRange => Math.Min(TheGrid.GetLength(1), Y + Radius);
 
 
-        public void FindZombie()
+        public void FindTarget()
         {
             foreach (GridCell cell in TheGrid)
             {
                 if (cell.Occupant is Zombie zombie)
                 {
-                    double distance = Math.Sqrt(
-                        Math.Pow(X - zombie.X, 2) +
-                        Math.Pow(Y - zombie.Y, 2)
-                    );
 
-                    if (distance <= Radius)
+
+                    if (IsWithinRange(zombie))
                     {
-                        
+
                         HitZombie(zombie);
+                        if (zombie.health <= 0)
+                        {
+                            cell.Occupant = null;
+                        }
                     }
+                    else { }
+
                 }
+
+
             }
+        }
+
+        public bool IsWithinRange(Zombie zombie) 
+        {
+            if ((zombie.X <= HighXRange && zombie.X >= LowXRange) && (zombie.Y <= HighYRange && zombie.Y >= LowYRange)) 
+            {
+                return true;
+            }
+            
+
+            return false;
         }
 
         public void HitZombie(Zombie zombie) 
         {
 
             zombie.IsHitBy(this);
-            Debug.WriteLine(zombie.health);
             
-            Debug.WriteLine(zombie.health);
+            
         }
 
         public void CheckInfected() 
@@ -93,10 +108,7 @@ namespace VirusTD.Models
           
         }
 
-        public void HitZombie() 
-        {
-            
-        }
+     
         public void Quarantined() 
         {
 
