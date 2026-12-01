@@ -1,9 +1,10 @@
 using Microsoft.AspNetCore.Components;
-using System.Diagnostics;
+using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Hosting;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using VirusTD.Interfaces;
 using VirusTD.Models;
-using System.Runtime.CompilerServices;
 
 namespace VirusTD.Components.Layout
 {
@@ -102,18 +103,65 @@ namespace VirusTD.Components.Layout
         private void OnClickAddTower(GridCell cell)
         {
 
-            if (cell.Type == CellType.Path)
-            {
-                cell.Occupant = new Zombie(cell.X, cell.Y, GridCells);
-            }
-            if (cell.Type == CellType.Buildable)
-            {
-                cell.Occupant = new Tower(cell.X, cell.Y, GridCells);
-            }
-
-
         }
 
+        private GridCell? SelectedCell;
+
+        private void SelectCell(GridCell cell)
+        {
+            SelectedCell = cell;
+        }
+
+        private void HandleKeyDown(KeyboardEventArgs e, GridCell cell)
+        {
+            switch (e.Key.ToLower())
+            {
+                case "q":
+                    AddOccupent(cell);
+                    Debug.WriteLine("Add");
+                    break;
+                case "e":
+                    RemoveOccupent(cell);
+                    Debug.WriteLine("Remove");
+                    break;
+
+            }
+        }
+
+        private void AddZombie(GridCell cell)
+        {
+            cell.Occupant = new Zombie(cell.X, cell.Y, GridCells);
+        }
+
+        private void AddTower(GridCell cell)
+        {
+            cell.Occupant = new Tower(cell.X, cell.Y, GridCells);
+        }
+     
+
+        private void RemoveOccupent(GridCell cell)
+        {
+            if (cell.Occupant != null)
+            {
+                cell.Occupant = null;
+            }
+        }
+
+        private void AddOccupent(GridCell cell)
+        {
+            if (cell.Occupant != null) return;
+
+            
+            if (cell.Type == CellType.Path)
+            {
+                AddZombie(cell);
+            }
+            else if(cell.Type == CellType.Buildable)
+            {  
+                AddTower(cell); 
+            }
+            
+        }
 
 
         private string GetMapPath(string name) 

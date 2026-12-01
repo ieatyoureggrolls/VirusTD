@@ -1,6 +1,9 @@
 ﻿<!-- sets the divs class to cell (its current type) Right now it only switches between path and buildable, I will change later-->
 <div class="cell @(Data.Type == CellType.Path ? "path" : "buildable") @CheckForOccupant()"
-     @onclick="HandleClick">
+     tabindex="0"
+     @onclick="HandleClick"
+     @onfocus="HandleClick"
+     @onkeydown="HandleKeyDown">
     
 </div>
 
@@ -9,8 +12,12 @@
     [Parameter] public GridCell Data { get; set; } = default!;
     //This cell component calling a method from the GridCell class
     [Parameter] public EventCallback<GridCell> OnCellClicked { get; set; }
+    [Parameter] public EventCallback<(KeyboardEventArgs Args, GridCell Cell)> OnCellKeyDown { get; set; }
+    [Parameter] public bool IsSelected { get; set; }
 
     private Task HandleClick() => OnCellClicked.InvokeAsync(Data);
+
+    private Task HandleKeyDown(KeyboardEventArgs e) => OnCellKeyDown.InvokeAsync((e, Data));
 
 
     private string CheckForOccupant()
