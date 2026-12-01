@@ -138,7 +138,8 @@ namespace VirusTD.Components.Layout
             try
             {
                 string typeList = await File.ReadAllTextAsync(path);
-                var types = typeList.Split(',', StringSplitOptions.RemoveEmptyEntries)
+                var types = typeList
+                    .Split(new[] { ',', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries)
                     .Select(s => Enum.Parse<CellType>(s.Trim()))
                     .ToList();
 
@@ -147,28 +148,28 @@ namespace VirusTD.Components.Layout
                     Debug.WriteLine($"Map '{name}' has {types.Count} cells, grid has {GridCells.Length} cells");
                     return false;
                 }
+
                 int typeListIndex = 0;
-                for (int x = 0; x < Width; x++)
+                for (int y = 0; y < Height; y++)
                 {
-                    for(int y = 0; y < Height; y++)
+                    for (int x = 0; x < Width; x++)
                     {
-                        GridCells[x,y].Type = types[typeListIndex];
+                        GridCells[x, y].Type = types[typeListIndex];
                         typeListIndex++;
                     }
-                   
                 }
+
                 Debug.WriteLine("Loaded");
                 return true;
             }
             catch (Exception ex)
             {
-                //Enum.Parse throws if the file contains a value that isn't a CellType
                 Debug.WriteLine($"FAILED: {ex.Message}");
                 return false;
             }
         }
 
-       //Linked list of path squares
-       
+        //Linked list of path squares
+
     }
 }
