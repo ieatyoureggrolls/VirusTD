@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using VirusTD.Interfaces;
 using VirusTD.Models;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace VirusTD.Components.Layout
 {
@@ -91,6 +92,9 @@ namespace VirusTD.Components.Layout
                 case "e":
                     RemoveOccupent(cell);
                     Debug.WriteLine("Remove");
+                    break;
+                case "x":
+                    cell.Type = cell.Type == CellType.Path ? CellType.Buildable : CellType.Path;
                     break;
                 case "z":
                     //Start/end path sequence selection
