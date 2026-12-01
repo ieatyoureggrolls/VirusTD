@@ -91,15 +91,6 @@ namespace VirusTD.Components.Layout
         }
 
 
-        //private void OnClickAddTower(GridCell cell)
-        //{
-        //    // Tower placement goes here later.
-        //    //simple type check
-        //    cell.Type = cell.Type == CellType.Buildable ? CellType.Path : CellType.Buildable;
-        //    Debug.WriteLine(cell.Type);
-        //    Debug.WriteLine(cell.X + "" + cell.Y);
-        //}
-
         private void OnClickAddTower(GridCell cell)
         {
 
@@ -163,6 +154,9 @@ namespace VirusTD.Components.Layout
             
         }
 
+        //}
+
+
 
         private string GetMapPath(string name) 
         { 
@@ -186,7 +180,8 @@ namespace VirusTD.Components.Layout
             try
             {
                 string typeList = await File.ReadAllTextAsync(path);
-                var types = typeList.Split(',', StringSplitOptions.RemoveEmptyEntries)
+                var types = typeList
+                    .Split(new[] { ',', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries)
                     .Select(s => Enum.Parse<CellType>(s.Trim()))
                     .ToList();
 
@@ -195,49 +190,28 @@ namespace VirusTD.Components.Layout
                     Debug.WriteLine($"Map '{name}' has {types.Count} cells, grid has {GridCells.Length} cells");
                     return false;
                 }
+
                 int typeListIndex = 0;
-                for (int x = 0; x < Width; x++)
+                for (int y = 0; y < Height; y++)
                 {
-                    for(int y = 0; y < Height; y++)
+                    for (int x = 0; x < Width; x++)
                     {
-                        GridCells[x,y].Type = types[typeListIndex];
+                        GridCells[x, y].Type = types[typeListIndex];
                         typeListIndex++;
                     }
-                   
                 }
+
                 Debug.WriteLine("Loaded");
                 return true;
             }
             catch (Exception ex)
             {
-                //Enum.Parse throws if the file contains a value that isn't a CellType
                 Debug.WriteLine($"FAILED: {ex.Message}");
                 return false;
             }
         }
 
-        public async Task<bool> SaveAsync(string name)
-        {
-            string[,] cellTypes = new string[Width, Height];
-            try
-            {
-                for (int y = 0; y < Height; y++)
-                {
-                    for (int x = 0; x < Width; x++)
-                    {
-                        cellTypes[x, y] = GridCells[x, y].Type.ToString();
-                    }
-                }
-                //Writes the lines of cell types to /Maps/name.csv
-                await File.WriteAllTextAsync(Path.Combine(mapDirectory, name + ".csv"), string.Join(",", cellTypes));
-                Debug.WriteLine("Saved");
-                return true;
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"FAILED: {ex.Message}");
-                return false;
-            }
-        }
+        //Linked list of path squares
+
     }
 }

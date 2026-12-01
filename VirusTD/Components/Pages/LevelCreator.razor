@@ -1,29 +1,85 @@
 ﻿@page "/LevelCreator"
+@using System.Diagnostics
+@using VirusTD.Database
 @rendermode InteractiveServer
+<!--Brings dal to this razor page-->
+@inject VirusTD.Database.Dal Dal
+
 <h3>LevelCreator</h3>
 
 <Grid Width="30" Height="15" GridCells="@cells" />
 
 <div class="btn">
-	<!--<button @onclick="() => Grid.SaveAsync(mapName)>Save</button>-->
+    <!--<button @onclick="() => Grid.SaveAsync(mapName)>Save</button>-->
+    <input @bind="mapName" placeholder="Map name" />
+    <button @onclick="() => SaveAsync(mapName)">Save Map</button>
+    <button @onclick="() => saveMapToDatabase(mapName)">Save Map to Database</button>
 </div>
-
-<!-- New map button, prompt for a name, save a default grid of the entered name, should dynamicaly add to drop down -->
+<!--<p>IzakSucks⁻¹   IzakThreatenedToTortureMeIfIDidNotMakeThis Copy and paste this is saving/overidding the map</p> -->
 
 @code {
-	private GridCell[,] cells = new GridCell[30, 15];
-	
-	protected override void OnInitialized()
-	{
-		cells = new GridCell[30, 15]; // [width, height], matching Grid Width="30" Height="15"
-		int id = 0;
 
-		for (int y = 0; y < cells.GetLength(1); y++)
-		{
-			for (int x = 0; x < cells.GetLength(0); x++)
-			{
-				cells[x, y] = new GridCell { Id = id++, X = x, Y = y };
-			}
-		}
-	}
+    private GridCell[,] cells = new GridCell[30, 15];
+    private string mapName;
+    private int width = 30;
+    private int height = 15;
+    private readonly string mapDirectory = "Maps";
+
+
+    protected override void OnInitialized()
+    {
+        cells = new GridCell[30, 15]; // [width, height], matching Grid Width="30" Height="15"
+        int id = 0;
+
+        for (int y = 0; y < cells.GetLength(1); y++)
+        {
+            for (int x = 0; x < cells.GetLength(0); x++)
+            {
+                cells[x, y] = new GridCell { Id = id++, X = x, Y = y };
+            }
+        }
+    }
+
+    private async Task saveMapToDatabase(string mapName)
+    {
+        await Dal.saveMapAsync(mapName);
+    }
+
+    private async Task<bool> SaveAsync(string name)
+    {
+
+        string[,] cellTypes = new string[width, height];
+        try
+        {
+            // for (int y = 0; y < height; y++)
+            // {
+            //     for (int x = 0; x < width; x++)
+            //     {
+            //         cellTypes[x, y] = cells[x, y].Type.ToString();
+            //     }
+            // }
+
+            var saveLines = new string[height];
+            for(int y = 0; y < height; y++)
+            {
+                var row = new string[width];
+                for (int x = 0; x < width; x++)
+                {
+                    row[x] = cells[x, y].Type.ToString();
+                    saveLines[y] = string.Join(",", row);
+                }
+            }
+            //Writes the lines of cell types to /Maps/name.csv
+            await File.WriteAllTextAsync(Path.Combine(mapDirectory, name + ".csv"), string.Join(Environment.NewLine, saveLines));
+            Debug.WriteLine("Saved");
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"FAILED: {ex.Message}");
+            return false;
+        }
+    }
+
+	
 }
