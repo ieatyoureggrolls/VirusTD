@@ -22,17 +22,17 @@
 
     protected override void OnInitialized()
     {
-		cells = new GridCell[30, 15]; // [width, height], matching Grid Width="30" Height="15"
-		int id = 0;
+        cells = new GridCell[30, 15]; // [width, height], matching Grid Width="30" Height="15"
+        int id = 0;
 
-		for (int y = 0; y < cells.GetLength(1); y++)
-		{
-			for (int x = 0; x < cells.GetLength(0); x++)
-			{
-				cells[x, y] = new GridCell { Id = id++, X = x, Y = y };
-			}
-		}
-	}
+        for (int y = 0; y < cells.GetLength(1); y++)
+        {
+            for (int x = 0; x < cells.GetLength(0); x++)
+            {
+                cells[x, y] = new GridCell { Id = id++, X = x, Y = y };
+            }
+        }
+    }
 
     public async Task<bool> SaveAsync(string name)
     {
@@ -40,15 +40,26 @@
         string[,] cellTypes = new string[width, height];
         try
         {
-            for (int y = 0; y < height; y++)
+            // for (int y = 0; y < height; y++)
+            // {
+            //     for (int x = 0; x < width; x++)
+            //     {
+            //         cellTypes[x, y] = cells[x, y].Type.ToString();
+            //     }
+            // }
+
+            var saveLines = new string[height];
+            for(int y = 0; y < height; y++)
             {
+                var row = new string[width];
                 for (int x = 0; x < width; x++)
                 {
-                    cellTypes[x, y] = cells[x, y].Type.ToString();
+                    row[x] = cells[x, y].Type.ToString();
+                    saveLines[y] = string.Join(",", row);
                 }
             }
             //Writes the lines of cell types to /Maps/name.csv
-            await File.WriteAllTextAsync(Path.Combine(mapDirectory, name + ".csv"), string.Join(",", cellTypes));
+            await File.WriteAllTextAsync(Path.Combine(mapDirectory, name + ".csv"), string.Join(Environment.NewLine, saveLines));
             Debug.WriteLine("Saved");
             return true;
         }
