@@ -90,29 +90,29 @@ namespace VirusTD.Components.Layout
         }
 
 
-        //private void OnClickAddTower(GridCell cell)
-        //{
-        //    // Tower placement goes here later.
-        //    //simple type check
-        //    cell.Type = cell.Type == CellType.Buildable ? CellType.Path : CellType.Buildable;
-        //    Debug.WriteLine(cell.Type);
-        //    Debug.WriteLine(cell.X + "" + cell.Y);
-        //}
-
         private void OnClickAddTower(GridCell cell)
         {
-
-            if (cell.Type == CellType.Path)
-            {
-                cell.Occupant = new Zombie(cell.X, cell.Y, GridCells);
-            }
-            if (cell.Type == CellType.Buildable)
-            {
-                cell.Occupant = new Tower(cell.X, cell.Y, GridCells);
-            }
-
-
+            // Tower placement goes here later.
+            //simple type check
+            cell.Type = cell.Type == CellType.Buildable ? CellType.Path : CellType.Buildable;
+            Debug.WriteLine(cell.Type);
+            Debug.WriteLine(cell.X + "" + cell.Y);
         }
+
+        //private void OnClickAddTower(GridCell cell)
+        //{
+
+        //    if (cell.Type == CellType.Path)
+        //    {
+        //        cell.Occupant = new Zombie(cell.X, cell.Y, GridCells);
+        //    }
+        //    if (cell.Type == CellType.Buildable)
+        //    {
+        //        cell.Occupant = new Tower(cell.X, cell.Y, GridCells);
+        //    }
+
+
+        //}
 
 
 
@@ -168,6 +168,7 @@ namespace VirusTD.Components.Layout
             }
         }
 
+       //Linked list of path squares
        
     }
 }
