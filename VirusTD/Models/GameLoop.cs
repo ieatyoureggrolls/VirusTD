@@ -11,7 +11,7 @@
             {
                 if (cell.Occupant is Tower tower)
                 {
-                    tower.FindZombie();
+                    tower.FindTarget();
                     
                 }                   
             }
