@@ -1,24 +1,30 @@
 ﻿@page "/LevelCreator"
 @using System.Diagnostics
+@using VirusTD.Database
 @rendermode InteractiveServer
+<!--Brings dal to this razor page-->
+@inject VirusTD.Database.Dal Dal
+
 <h3>LevelCreator</h3>
 
 <Grid Width="30" Height="15" GridCells="@cells" />
 
 <div class="btn">
-	<!--<button @onclick="() => Grid.SaveAsync(mapName)>Save</button>-->
-	<input @bind="mapName" placeholder="Map name" />
-	<button @onclick="() => SaveAsync(mapName)">Save Map</button>
+    <!--<button @onclick="() => Grid.SaveAsync(mapName)>Save</button>-->
+    <input @bind="mapName" placeholder="Map name" />
+    <button @onclick="() => SaveAsync(mapName)">Save Map</button>
+    <button @onclick="() => saveMapToDatabase(mapName)">Save Map to Database</button>
 </div>
-
-<!-- New map button, prompt for a name, save a default grid of the entered name, should dynamicaly add to drop down -->
+<!--<p>IzakSucks⁻¹   IzakThreatenedToTortureMeIfIDidNotMakeThis Copy and paste this is saving/overidding the map</p> -->
 
 @code {
+
     private GridCell[,] cells = new GridCell[30, 15];
     private string mapName;
     private int width = 30;
     private int height = 15;
     private readonly string mapDirectory = "Maps";
+
 
     protected override void OnInitialized()
     {
@@ -34,7 +40,12 @@
         }
     }
 
-    public async Task<bool> SaveAsync(string name)
+    private async Task saveMapToDatabase(string mapName)
+    {
+        await Dal.saveMapAsync(mapName);
+    }
+
+    private async Task<bool> SaveAsync(string name)
     {
 
         string[,] cellTypes = new string[width, height];
