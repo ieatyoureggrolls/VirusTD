@@ -14,13 +14,18 @@
     <button @onclick="() => LoadAsync(mapName)">Load</button>
 </div>
 
+
 <div class="board" style="grid-template-columns: repeat(@Width, 48px);">
-    @foreach (var cell in GridCells)
+    @for (int y = 0; y < Height; y++)
     {
-        <Cell Data="cell"
-              IsSelected="cell == SelectedCell"
-              OnCellClicked="SelectCell"
-              OnCellKeyDown="(args) => HandleKeyDown(args.Args, args.Cell)" />
+        @for (int x = 0; x < Width; x++)
+        {
+            var cell = GridCells[x, y];
+            <Cell Data="cell"
+                  IsSelected="cell == SelectedCell"
+                  OnCellClicked="SelectCell"
+                  OnCellKeyDown="(args) => HandleKeyDown(args.Args, args.Cell)" />
+        }
     }
 </div>
 
