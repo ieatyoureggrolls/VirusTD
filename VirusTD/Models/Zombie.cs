@@ -7,6 +7,7 @@ namespace VirusTD.Models
     {
 
         public GridCell[,] TheGrid { get; set; }
+        public int Radius { get; set; } = 1;
 
         public int X { get; set; }
         public int Y { get; set; }
@@ -23,25 +24,46 @@ namespace VirusTD.Models
             TheGrid = grid;
         }
 
-        //public void FindTower()
-        //{
-        //    foreach (GridCell cell in TheGrid)
-        //    {
-        //        if (cell.Occupant is Tower tower)
-        //        {
-        //            double distance = Math.Sqrt(
-        //                Math.Pow(X - tower.X, 2) +
-        //                Math.Pow(Y - tower.Y, 2)
-        //            );
 
-        //            if (distance <= 1)
-        //            {
+         public int LowXRange => Math.Max(0, X - Radius);
+        public int HighXRange => Math.Min(TheGrid.GetLength(0), X + Radius);
+        public int LowYRange => Math.Max(0, Y - Radius);
+        public int HighYRange => Math.Min(TheGrid.GetLength(1), Y + Radius);
+        public void FindTarget()
+        {
+            foreach (GridCell cell in TheGrid)
+            {
+                if (cell.Occupant is Tower tower)
+                {
 
-        //                AttackTower(tower);
-        //            }
-        //        }
-        //    }
-        //}
+
+                    if (IsWithinRange(tower))
+                    {
+
+                        AttackTower(tower);
+                        if (tower.Illness <= 0)
+                        {
+                            cell.Occupant = null;
+                        }
+                    }
+                    else { }
+
+                }
+
+
+            }
+        }
+
+        public bool IsWithinRange(Tower tower)
+        {
+            if ((tower.X <= HighXRange && tower.X >= LowXRange) && (tower.Y <= HighYRange && tower.Y >= LowYRange))
+            {
+                return true;
+            }
+
+
+            return false;
+        }
 
         public void IsHitBy(Tower tower) 
         {
@@ -54,7 +76,7 @@ namespace VirusTD.Models
 
         public void AttackTower(Tower tower)
         {
-            // Attack tower here
+            tower.Illness += tower.Illness + attack;
         }
         static Random rand = new Random();
         public class BasicEnemy

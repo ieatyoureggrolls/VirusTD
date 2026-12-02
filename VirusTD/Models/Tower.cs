@@ -93,6 +93,7 @@ namespace VirusTD.Models
             if (Illness > Immunity)
             {
                 IsInfected = true;
+                Radius = 0;
             }
             else if (Illness < Immunity) 
             {
