@@ -94,6 +94,7 @@ namespace VirusTD.Components.Layout
                     Debug.WriteLine("Remove");
                     break;
                 case "x":
+                    //changes cell type between path and buildable
                     cell.Type = cell.Type == CellType.Path ? CellType.Buildable : CellType.Path;
                     break;
                 case "z":
