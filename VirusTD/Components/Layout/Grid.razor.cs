@@ -177,9 +177,9 @@ namespace VirusTD.Components.Layout
                 }
 
                 int typeListIndex = 0;
-                for (int y = 0; y < Height; y++)
+                for (int y = 0; y < Width; y++)
                 {
-                    for (int x = 0; x < Width; x++)
+                    for (int x = 0; x < Height; x++)
                     {
                         GridCells[x, y].Type = types[typeListIndex];
                         typeListIndex++;
