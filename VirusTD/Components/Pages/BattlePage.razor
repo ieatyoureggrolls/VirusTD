@@ -7,13 +7,25 @@
 
 <Grid Width="30" Height="15" GridCells="@cells"/>
 
+<div class="the-bar">
+<span class="right">@CureMeter%</span>
+<progress value="@CureMeter" max="100" ></progress> 
+</div>
+
+<br />
 <div class="btn">
-	<button @onclick="() => GameLoop.gameloop(cells)">Next</button>
+	<button @onclick="() => Gameloop(cells)">StartGame</button> @*Will start the game at level 1*@
+</div>
+<div class="btn">
+	<button @onclick="() => OneTurn(cells)">NextTurn</button> @*Performs only 1 turn*@
 </div>
 
 @code {
+
+	private int CureMeter; 
+
 	private GridCell[,] cells = new GridCell[30, 15];
-	
+
 	protected override void OnInitialized()
 	{
 		cells = new GridCell[30, 15]; // [width, height], matching Grid Width="30" Height="15"
@@ -27,4 +39,54 @@
 			}
 		}
 	}
+
+	public void Gameloop(GridCell[,] GridCells)
+	{
+		OneTurn(GridCells);
+		UpdateCure(1);
+
+	}
+
+	private void CheckForVictory()
+	{
+		if(CureMeter >= 100)
+		{
+			PlayerWins();
+		}	
+	}
+
+	private void PlayerWins() { }
+	private void Playerloses() { }
+
+	private void UpdateCure(int change)
+	{
+			
+		CureMeter += change;
+		if (CureMeter <= 0)
+		{
+			CureMeter = 0;
+		}
+		else if (CureMeter >= 100)
+		{
+			CureMeter = 100;
+		}
+		
+	}
+
+	public void OneTurn(GridCell[,] GridCells)
+	{
+		foreach (GridCell cell in GridCells)
+		{
+			if (cell.Occupant is Tower tower)
+			{
+				tower.FindTarget(); //Targeting system
+
+			}
+		}
+
+	}
+
+
+
+
 }
