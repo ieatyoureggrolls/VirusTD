@@ -15,7 +15,7 @@ namespace VirusTD.Components.Layout
         [Parameter] public int Width { get; set; } = 10;
         [Parameter] public int Height { get; set; } = 10;
 
-        [Parameter] public GridCell[,] GridCells {  get; set; }
+        [Parameter] public GridCell[,] GridCells { get; set; }
 
         //This gets the project directory
         [Inject] private IWebHostEnvironment Env { get; set; } = default!;
@@ -24,7 +24,11 @@ namespace VirusTD.Components.Layout
         private string mapDirectory => Path.Combine(Env.ContentRootPath, "Maps");
         string mapName = "";
         private List<MapItem> mapList = new();
-        
+        private List<Tuple<int, int>> pathSequence = new();
+
+        //Reference this for the path sequence. It lists the corridnates of each path cell in sequential ordet. The start cell is the first in the list, the second cell is the second in the list, etc
+        public IReadOnlyList<Tuple<int, int>> PathSequence => pathSequence;
+
 
 
 
@@ -33,10 +37,11 @@ namespace VirusTD.Components.Layout
         protected override void OnInitialized()
         {
             //Gets the name of a map .csv
-            var mapsPath = Path.Combine(Env.ContentRootPath, "maps");
+            var mapsPath = Path.Combine(Env.ContentRootPath, "Maps");
             if (Directory.Exists(mapsPath))
             {
                 mapList = Directory.GetFiles(mapsPath, "*.csv")
+                    .Where(f => !f.EndsWith("path.csv"))
                     .Select(f => new MapItem { Name = Path.GetFileNameWithoutExtension(f) })
                     .OrderBy(m => m.Name)
                     .ToList();
@@ -47,7 +52,7 @@ namespace VirusTD.Components.Layout
         {
             public string Name { get; set; }
         }
-        
+
 
 
         public GridCell findCell(int x, int y)
@@ -60,19 +65,13 @@ namespace VirusTD.Components.Layout
                 {
                     cellToReturn = cell;
                 }
-               
-            
+
+
             }
-            return cellToReturn; 
+            return cellToReturn;
         }
 
- 
 
-
-        private void OnClickAddTower(GridCell cell)
-        {
-
-        }
 
         private GridCell? SelectedCell;
 
@@ -98,7 +97,10 @@ namespace VirusTD.Components.Layout
                     cell.Type = cell.Type == CellType.Path ? CellType.Buildable : CellType.Path;
                     break;
                 case "z":
-                    //Start/end path sequence selection
+                    cell.Type = CellType.PathStart;
+                    break;
+                case "c":
+                    cell.Type = CellType.PathEnd;
                     break;
 
             }
@@ -113,7 +115,7 @@ namespace VirusTD.Components.Layout
         {
             cell.Occupant = new Tower(cell.X, cell.Y, GridCells);
         }
-     
+
 
         private void RemoveOccupent(GridCell cell)
         {
@@ -127,14 +129,14 @@ namespace VirusTD.Components.Layout
         {
             if (cell.Occupant != null) return;
 
-            
+
             if (cell.Type == CellType.Path)
             {
                 AddZombie(cell);
             }
-            else if(cell.Type == CellType.Buildable)
-            {  
-                AddTower(cell); 
+            else if (cell.Type == CellType.Buildable)
+            {
+                AddTower(cell);
             }
             Debug.WriteLine(cell.X + " " + cell.Y);
 
@@ -144,8 +146,8 @@ namespace VirusTD.Components.Layout
 
 
 
-        private string GetMapPath(string name) 
-        { 
+        private string GetMapPath(string name)
+        {
             return Path.Combine(mapDirectory, name + ".csv");
         }
         private async Task<bool> LoadAsync(string name)
@@ -187,6 +189,8 @@ namespace VirusTD.Components.Layout
                     }
                 }
 
+                loadPathSequence(mapDirectory, name);
+
                 Debug.WriteLine("Loaded");
                 return true;
             }
@@ -197,7 +201,44 @@ namespace VirusTD.Components.Layout
             }
         }
 
-        //Linked list of path squares
+        private void loadPathSequence(string pathDirectory, string name)
+        {
+            pathSequence = new();
+            string path = Path.Combine(pathDirectory, name + "path.csv");
+            if (!File.Exists(path))
+            {
+                Debug.WriteLine($"No path sequence found for '{name}'");
+                return;
+            }
 
+            try
+            {
+                string pathData = File.ReadAllText(path);
+                var pathPoints = pathData
+                    .Split(new[] { ',', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries)
+                    .Select(s => s.Trim())
+                    .Where(s => !string.IsNullOrEmpty(s))
+                    .Select(s => s.Split(':'))
+                    .Select(arr => new Tuple<int, int>(int.Parse(arr[0]), int.Parse(arr[1])))
+                    .ToList();
+
+
+
+                pathSequence = new List<Tuple<int, int>>(pathPoints);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"FAILED to load path sequence: {ex.Message}");
+            }
+        }
+
+
+        public void DisplayPathSequence()
+        {
+            for (int i = 0; i < pathSequence.Count; i++)
+            {
+                Debug.WriteLine($"Cell:{i + 1} X: {pathSequence[i].Item1} Y: {pathSequence[i].Item2}");
+            }
+        }
     }
 }

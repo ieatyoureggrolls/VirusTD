@@ -3,7 +3,8 @@
 namespace VirusTD
 {
     //Type of cell
-    public enum CellType { Buildable, Path }
+    public enum CellType { Buildable, Path, Homebase, PathStart, PathEnd}
+    
     public class GridCell 
     {
         public int Id { get; set; }

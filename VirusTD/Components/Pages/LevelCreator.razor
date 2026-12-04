@@ -7,15 +7,24 @@
 
 <h3>LevelCreator</h3>
 
-<Grid Width="30" Height="15" GridCells="@cells" />
+<Grid @ref="levelGrid" Width="30" Height="15" GridCells="@cells" />
 
 <div class="btn">
     <!--<button @onclick="() => Grid.SaveAsync(mapName)>Save</button>-->
     <input @bind="mapName" placeholder="Map name" />
     <button @onclick="() => SaveAsync(mapName)">Save Map</button>
+    <button @onclick="() => SavePathAsync(mapName,pathCellLocationList)">Save Map path</button>
     <button @onclick="() => saveMapToDatabase(mapName)">Save Map to Database</button>
+    <button @onclick="() => HorizontalPathSegment(pathCellLocationList, startCell, getEndPathHor(cells, startCell))">Horizontal Path Segment test</button>
+    <button @onclick="() => VerticalPathSegment(pathCellLocationList, startCell, getEndPathVer(cells, startCell))">Vertical Path Segment test</button>
+    <button @onclick="() => HorizontalPathSegmentReverse(pathCellLocationList, startCell, getEndPathHor(cells, startCell))">Horizontal Path Segment Reverse test</button>
+    <button @onclick="() => VerticalPathSegmentReverse(pathCellLocationList, startCell, getEndPathVer(cells, startCell))">Vertical Path Segment Reverse test</button>
+    <button @onclick="() => StartCell()">Get and set Start Cell</button>
+    <button @onclick="() => checkForDuplicates(pathCellLocationList)">Check for Duplicates</button>
+    <button @onclick="DisplayGridPath">Display Path Sequence</button>
+
 </div>
-<!--<p>IzakSucks⁻¹   IzakThreatenedToTortureMeIfIDidNotMakeThis Copy and paste this is saving/overidding the map</p> -->
+<p>IzakSucks⁻¹   IzakThreatenedToTortureMeIfIDidNotMakeThis Copy and paste this is saving/overidding the map</p>
 
 @code {
 
@@ -51,13 +60,7 @@
         string[,] cellTypes = new string[width, height];
         try
         {
-            // for (int y = 0; y < height; y++)
-            // {
-            //     for (int x = 0; x < width; x++)
-            //     {
-            //         cellTypes[x, y] = cells[x, y].Type.ToString();
-            //     }
-            // }
+
 
             var saveLines = new string[height];
             for(int y = 0; y < height; y++)
@@ -80,6 +83,263 @@
             return false;
         }
     }
+    ///Path logic
+    private GridCell startCell;
+    private void StartCell()
+    {
+        //Get the start cell from the grid
+        foreach (GridCell cell in cells)
+        {
+            if (cell.Type == CellType.PathStart)
+            {
+                startCell = cell;
+                Debug.WriteLine("Start Cell: " + startCell.X + " " + startCell.Y);
+                startCell = cell;
+            }
+        }
 
-	
+    }
+
+
+    private List<Tuple<int, int>> pathCellLocationList = new List<Tuple<int, int>>();
+    public List<Tuple<int, int>> HorizontalPathSegment(List<Tuple<int, int>> pathCellLocationList, GridCell startCell, GridCell endCell)
+    {
+        //Get the cells between the start and end point(Between the start cell type and end cell type)  , GridCell startCell, GridCell endCell
+        //for loop calling find cells
+        Debug.WriteLine("Horizantal path method called");
+        int startX = startCell.X;
+        int endX = endCell.X;
+        int y = startCell.Y;
+
+
+        List<GridCell> tempCellList = new List<GridCell>();
+        for (int i = startX; i <= endX; i++)
+        {
+            GridCell cell = findCell(i, y);
+            tempCellList.Add(cell);
+
+        }
+        foreach(GridCell cell in tempCellList){
+            pathCellLocationList.Add(new Tuple<int, int>(cell.X, cell.Y));
+        }
+        int ine = 0;
+        foreach (var cellLocation in pathCellLocationList)
+        {
+            ine++;
+            Debug.WriteLine(ine + ": " + cellLocation.Item1 + " " + cellLocation.Item2);
+        }
+
+        return pathCellLocationList;
+
+    }
+
+    public List<Tuple<int, int>> HorizontalPathSegmentReverse(List<Tuple<int, int>> pathCellLocationList, GridCell startCell, GridCell endCell)
+    {
+        //Get the cells between the start and end point(Between the start cell type and end cell type)  , GridCell startCell, GridCell endCell
+        //for loop calling find cells
+        Debug.WriteLine("Horizantal path method called");
+        int startX = startCell.X;
+        int endX = endCell.X;
+        int y = startCell.Y;
+
+
+        List<GridCell> tempCellList = new List<GridCell>();
+        for (int i = startX; i >= endX; i--)
+        {
+            GridCell cell = findCell(i, y);
+            tempCellList.Add(cell);
+
+        }
+        foreach (GridCell cell in tempCellList)
+        {
+            pathCellLocationList.Add(new Tuple<int, int>(cell.X, cell.Y));
+        }
+        int ine = 0;
+        foreach (var cellLocation in pathCellLocationList)
+        {
+            ine++;
+            Debug.WriteLine(ine + ": " + cellLocation.Item1 + " " + cellLocation.Item2);
+        }
+
+        return pathCellLocationList;
+
+    }
+
+    private GridCell findCell(int x, int y)
+    {
+        GridCell cellToReturn = null;
+
+        foreach (GridCell cell in cells)
+        {
+            if (cell.X == x && cell.Y == y)
+            {
+                cellToReturn = cell;
+            }
+
+
+        }
+        return cellToReturn;
+    }
+
+    public List<Tuple<int, int>> VerticalPathSegment(List<Tuple<int, int>> pathCellLocationList, GridCell startCell, GridCell endCell)
+    {
+        //Get the cells between the start and end point(Between the start cell type and end cell type)  , GridCell startCell, GridCell endCell
+        //for loop calling find cells
+        Debug.WriteLine("Vertical path method called");
+        int startY = startCell.Y;
+        int endY = endCell.Y;
+        int x = startCell.X;
+
+
+        List<GridCell> tempCellList = new List<GridCell>();
+        for (int i = startY; i <= endY; i++)
+        {
+            GridCell cell = findCell(x, i);
+            tempCellList.Add(cell);
+
+        }
+        foreach (GridCell cell in tempCellList)
+        {
+            pathCellLocationList.Add(new Tuple<int, int>(cell.X, cell.Y));
+        }
+        int ine = 0;
+        foreach (var cellLocation in pathCellLocationList)
+        {
+            ine++;
+            Debug.WriteLine(ine + ": " + cellLocation.Item1 + " " + cellLocation.Item2);
+        }
+
+        return pathCellLocationList;
+
+    }
+
+    public List<Tuple<int, int>> VerticalPathSegmentReverse(List<Tuple<int, int>> pathCellLocationList, GridCell startCell, GridCell endCell)
+    {
+        //Get the cells between the start and end point(Between the start cell type and end cell type)  , GridCell startCell, GridCell endCell
+        //for loop calling find cells
+        if (startCell is null || endCell is null)
+        {
+            Debug.WriteLine("Vertical path: start or end cell is null");
+            return pathCellLocationList;
+        }
+        Debug.WriteLine("Vertical path method called");
+        int startY = startCell.Y;
+        int endY = endCell.Y;
+        int x = startCell.X;
+
+
+        List<GridCell> tempCellList = new List<GridCell>();
+        for (int i = startY; i >= endY; i--)
+        {
+            GridCell cell = findCell(x, i);
+            tempCellList.Add(cell);
+
+        }
+        foreach (GridCell cell in tempCellList)
+        {
+            pathCellLocationList.Add(new Tuple<int, int>(cell.X, cell.Y));
+        }
+        int ine = 0;
+        foreach (var cellLocation in pathCellLocationList)
+        {
+            ine++;
+            Debug.WriteLine(ine + ": " + cellLocation.Item1 + " " + cellLocation.Item2);
+        }
+
+        return pathCellLocationList;
+
+    }
+    public GridCell getEndPathHor(GridCell[,] grid, GridCell startPath)
+    {
+        int y = startPath.Y;
+        GridCell[] cellsToReturn = new GridCell[2];
+        cellsToReturn[0] = startPath;
+        do
+        {
+            for (int x = 0; x < grid.GetLength(0); x++)
+            {
+                if(cells[x,y].Type == CellType.PathEnd)
+                {
+                    cellsToReturn[1] = cells[x, y];
+                }
+            }
+        } while (cellsToReturn[1] == null);
+        return cellsToReturn[1];
+    }
+
+
+
+
+    public GridCell getEndPathVer(GridCell[,] grid, GridCell startPath)
+    {
+        int x = startPath.X;
+        GridCell[] cellsToReturn = new GridCell[2];
+        cellsToReturn[0] = startPath;
+        do
+        {
+            for (int y = 0; y < grid.GetLength(1); y++)
+            {
+                if (cells[x, y].Type == CellType.PathEnd)
+                {
+                    cellsToReturn[1] = cells[x, y];
+                }
+            }
+        } while (cellsToReturn[1] == null);
+        return cellsToReturn[1];
+    }
+
+    public void checkForDuplicates(List<Tuple<int, int>> pathList)
+    {
+        for (int i = 0, j = 1; j != pathList.Count; i++, j++)
+        {
+            if(pathList[i].Item1 == pathList[j].Item1 && pathList[i].Item2 == pathList[j].Item2)
+            {
+                pathList.RemoveAt(j);
+            }
+        }
+    }
+
+    private async Task<bool> SavePathAsync(string name, List<Tuple<int, int>> pathList)
+    {
+
+
+        try
+        {
+
+
+            var saveLines = new string[pathList.Count];
+            for(int i = 0; i != pathList.Count; i++)
+            {
+                saveLines[i] = pathList[i].Item1.ToString() +":"+ pathList[i].Item2.ToString();
+            }
+            //Writes the lines of cell types to /Maps/name.csv
+            await File.WriteAllTextAsync(Path.Combine(mapDirectory, name + "path" + ".csv"), string.Join(",", saveLines));
+            Debug.WriteLine("Saved");
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"FAILED: {ex.Message}");
+            return false;
+        }
+    }
+
+
+
+    private Grid? levelGrid;
+
+    private void DisplayGridPath()
+    {
+        if (levelGrid is null)
+        {
+            Debug.WriteLine("Grid not ready");
+            return;
+        }
+        int i = 1;
+        foreach (var (x, y) in levelGrid.PathSequence)
+        {
+            Debug.WriteLine($"Path: {i} X: {x} Y: {y}");
+            i++;
+        }
+    }
 }

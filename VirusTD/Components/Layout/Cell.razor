@@ -1,10 +1,10 @@
 ﻿<!-- sets the divs class to cell (its current type) Right now it only switches between path and buildable, I will change later-->
-<div class="cell @(Data.Type == CellType.Path ? "path" : "buildable") @CheckForOccupant()"
+<div class="cell @(getCellType()) @CheckForOccupant()"
      tabindex="0"
      @onclick="HandleClick"
      @onfocus="HandleClick"
      @onkeydown="HandleKeyDown">
-    <!---<span style="font-size:9px;color:white">@Data.X,@Data.Y</span>-->
+    <span style="font-size:9px;color:white">@Data.X,@Data.Y</span>
     
 </div>
 
@@ -42,9 +42,32 @@
 
         }
         return "";
-        
+
     }
 
-    
 
+
+    private string getCellType()
+    {
+        if(Data.Type == CellType.PathStart)
+        {
+            return "pathStart";
+        }
+        else if(Data.Type == CellType.PathEnd)
+        {
+            return "pathEnd";
+        }
+        else if(Data.Type == CellType.Buildable)
+        {
+            return "buildable";
+        }
+        else if(Data.Type == CellType.Path)
+        {
+            return "path";
+        }
+        else
+        {
+            return "null";
+        }
+    }
 }

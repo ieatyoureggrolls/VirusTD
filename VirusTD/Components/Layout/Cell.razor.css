@@ -28,6 +28,12 @@
         background-repeat: no-repeat;
     }
 
+    .cell.pathStart{
+        background: #808080;
+    }
+    .cell.pathEnd{
+        background: #000000;
+    }
     .cell.selected,
     .cell:focus {
         outline: 3px solid #ffcc00;
