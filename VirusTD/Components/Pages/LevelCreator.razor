@@ -328,18 +328,31 @@
 
     private Grid? levelGrid;
 
-    private void DisplayGridPath()
+    private async void DisplayGridPath()
     {
         if (levelGrid is null)
         {
             Debug.WriteLine("Grid not ready");
             return;
         }
-        int i = 1;
+        
         foreach (var (x, y) in levelGrid.PathSequence)
         {
-            Debug.WriteLine($"Path: {i} X: {x} Y: {y}");
-            i++;
+            //finds the cell by using the location from the location list
+            GridCell cell = findCell(x, y);
+            //Makes the cell occupant a zombie
+            AddZombie(cell);
+            //Tells blazor to re render so the zombie appears
+            StateHasChanged();
+            //Slight delay before setting the cell's occupant to null. This simulates movement. 
+            await Task.Delay(250);
+            cell.Occupant = null;
+            StateHasChanged();
         }
+    }
+
+    private void AddZombie(GridCell cell)
+    {
+        cell.Occupant = new Zombie(cell.X, cell.Y, null);
     }
 }
