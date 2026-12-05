@@ -21,7 +21,8 @@
         background-repeat: no-repeat;
     }
 
-    .cell.infectedTower {
+    .cell.tower.infected
+    {
         background-image: linear-gradient(rgb(174, 42, 212, 0.4), rgba(128, 0, 255, 0.4)),
             url("/Images/Tower1.jpg");
         background-size: cover;
