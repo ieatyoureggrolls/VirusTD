@@ -102,6 +102,9 @@ namespace VirusTD.Components.Layout
                 case "c":
                     cell.Type = CellType.PathEnd;
                     break;
+                case "]":
+                    cell.Type = CellType.Homebase;
+                    break;
 
             }
         }
