@@ -22,7 +22,7 @@
 
 @code {
 
-	private int CureMeter; 
+
 
 	private GridCell[,] cells = new GridCell[30, 15];
 
@@ -40,12 +40,25 @@
 		}
 	}
 
+	// Game Loop code past this point -----------------------------------------------------------------------------------
+
+	private int CureMeter;
+	private int currency = 0;
+
 	public void Gameloop(GridCell[,] GridCells)
 	{
+
 		OneTurn(GridCells);
-		UpdateCure(1);
 
 	}
+
+	public void OneTurn(GridCell[,] GridCells)
+	{
+		ZombieTurn(GridCells);
+		TowerTurn(GridCells);
+		UpdateCure(1);
+	}
+
 
 	private void CheckForVictory()
 	{
@@ -53,6 +66,34 @@
 		{
 			PlayerWins();
 		}	
+	}
+
+	private void ZombieTurn(GridCell[,] GridCells)
+	{
+		//code that makes them move
+		
+
+		foreach (GridCell cell in GridCells)
+		{
+			if (cell.Occupant is Zombie zombie)
+			{
+				zombie.FindTarget();	
+			}	
+		}
+
+	}
+
+	private void TowerTurn(GridCell[,] GridCells)
+	{
+		foreach (GridCell cell in GridCells)
+		{
+			if (cell.Occupant is Tower tower)
+			{
+				tower.FindTarget(); //Targeting system
+
+			}
+		}
+	
 	}
 
 	private void PlayerWins() { }
@@ -73,18 +114,7 @@
 		
 	}
 
-	public void OneTurn(GridCell[,] GridCells)
-	{
-		foreach (GridCell cell in GridCells)
-		{
-			if (cell.Occupant is Tower tower)
-			{
-				tower.FindTarget(); //Targeting system
-
-			}
-		}
-
-	}
+	
 
 
 
