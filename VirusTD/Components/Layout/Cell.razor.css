@@ -34,6 +34,9 @@
     .cell.pathEnd{
         background: #000000;
     }
+    .cell.homebase {
+        background: #0026ff;
+    }
     .cell.selected,
     .cell:focus {
         outline: 3px solid #ffcc00;
