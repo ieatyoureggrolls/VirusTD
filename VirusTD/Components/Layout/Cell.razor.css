@@ -21,6 +21,30 @@
         background-repeat: no-repeat;
     }
 
+    .cell.tower.infected
+    {
+        background-image: linear-gradient(rgb(174, 42, 212, 0.4), rgba(128, 0, 255, 0.4)),
+            url("/Images/Tower1.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .cell.base {
+        background-image: url("/Images/Base.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .cell.deadBase {
+        background-image: linear-gradient(rgb(174, 42, 212, 0.4), rgba(128, 0, 255, 0.4)),
+            url("/Images/Base.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
     .cell.zombie {
         background-image: url("/Images/BasicZombie.jpg");
         background-size: cover;

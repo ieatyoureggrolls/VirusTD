@@ -7,7 +7,7 @@ namespace VirusTD.Models
     {
 
         public GridCell[,] TheGrid { get; set; }
-        public int Radius { get; set; } = 1;
+        
 
         public int X { get; set; }
         public int Y { get; set; }
@@ -17,7 +17,7 @@ namespace VirusTD.Models
         public bool explode;
         public int health = 5;
         public int ExplodeDamage;
-        public int attack;
+        public int attack = 1;
 
         public int Index { get; set; }
 
@@ -31,8 +31,9 @@ namespace VirusTD.Models
 
         }
 
+        public int Radius { get; set; } = 1;
 
-         public int LowXRange => Math.Max(0, X - Radius);
+        public int LowXRange => Math.Max(0, X - Radius);
         public int HighXRange => Math.Min(TheGrid.GetLength(0), X + Radius);
         public int LowYRange => Math.Max(0, Y - Radius);
         public int HighYRange => Math.Min(TheGrid.GetLength(1), Y + Radius);
@@ -72,7 +73,7 @@ namespace VirusTD.Models
 
         public void AttackTower(Tower tower)
         {
-            tower.Illness += tower.Illness + attack;
+            tower.Illness += attack;
             tower.CheckInfected();
         }
 
