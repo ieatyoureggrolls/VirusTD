@@ -77,7 +77,10 @@
 
     private string checkInfected()
     {
-        //throw new NotImplementedException();
+        if (Data.Occupant is Tower tower && tower.Illness > 0)
+        {
+            return "infected";
+        }
         return "";
     }
 }

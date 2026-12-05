@@ -65,13 +65,7 @@
 		UpdateCure(1);
 		CheckForVictory();
 	}
-    public void OneTurn(GridCell[,] GridCells)
-    {
-        //spawn zombies
-        ZombieTurn(GridCells);
-        TowerTurn(GridCells);
-        UpdateCure(1);
-    }
+    
 
 
 	private void CheckForVictory()
@@ -85,13 +79,7 @@
 		// 	Playerloses();	
 		// }
 	}
-    private void CheckForVictory()
-    {
-        if (CureMeter >= 100)
-        {
-            PlayerWins();
-        }
-    }
+
 
     private void ZombieTurn(GridCell[,] GridCells)
     {
