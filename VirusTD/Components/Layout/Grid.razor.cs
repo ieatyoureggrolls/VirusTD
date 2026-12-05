@@ -109,9 +109,9 @@ namespace VirusTD.Components.Layout
             }
         }
 
-        private void AddZombie(GridCell cell)
+        private void AddZombie(GridCell cell, List<Tuple<int, int>> pathSequence, int index = 0)
         {
-            cell.Occupant = new Zombie(cell.X, cell.Y, GridCells);
+            cell.Occupant = new Zombie(cell.X, cell.Y, GridCells, pathSequence, index);
         }
 
         private void AddTower(GridCell cell)
@@ -135,7 +135,7 @@ namespace VirusTD.Components.Layout
 
             if (cell.Type == CellType.Path)
             {
-                AddZombie(cell);
+                AddZombie(cell, pathSequence);
             }
             else if (cell.Type == CellType.Buildable)
             {

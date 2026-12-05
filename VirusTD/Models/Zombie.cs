@@ -12,16 +12,23 @@ namespace VirusTD.Models
         public int X { get; set; }
         public int Y { get; set; }
 
+        public IReadOnlyList<Tuple<int, int>> PathSequence;
+
         public bool explode;
         public int health = 5;
         public int ExplodeDamage;
         public int attack;
 
-        public Zombie(int x, int y, GridCell[,] grid)
+        public int Index { get; set; }
+
+        public Zombie(int x, int y, GridCell[,] grid, IReadOnlyList<Tuple<int, int>> pathSequence, int index)
         {
             X = x;
             Y = y;
             TheGrid = grid;
+            PathSequence = pathSequence;
+            Index = index;
+
         }
 
 
@@ -68,6 +75,34 @@ namespace VirusTD.Models
             tower.Illness += tower.Illness + attack;
             tower.CheckInfected();
         }
+
+        internal bool Move()
+            //zombie spawns with a wave number
+            
+        {
+            if(Index != PathSequence.Count)
+            {
+
+                
+                
+                this.X = PathSequence[Index].Item1;
+                this.Y = PathSequence[Index].Item2;
+                this.Index++;
+                return false;
+            }
+            else
+            {
+                //Is on the cell before homebase
+                return true;
+            }
+            
+        }
+
+        private void DamageHomeBase()
+        {
+            
+        }
+
         static Random rand = new Random();
         public class BasicEnemy
         {

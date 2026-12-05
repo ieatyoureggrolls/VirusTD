@@ -1,5 +1,5 @@
 ﻿<!-- sets the divs class to cell (its current type) Right now it only switches between path and buildable, I will change later-->
-<div class="cell @(getCellType()) @CheckForOccupant()"
+<div class="cell @(getCellType()) @CheckForOccupant() @checkInfected()"
      tabindex="0"
      @onclick="HandleClick"
      @onfocus="HandleClick"
@@ -73,5 +73,11 @@
         {
             return "null";
         }
+    }
+
+    private string checkInfected()
+    {
+        //throw new NotImplementedException();
+        return "";
     }
 }

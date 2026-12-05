@@ -5,118 +5,154 @@
 <PageTitle>Battle</PageTitle>
 <h3>Battle Page</h3>
 
-<Grid Width="30" Height="15" GridCells="@cells"/>
+
+<Grid @ref="gridRef" Width="30" Height="15" GridCells="@cells" />
 
 <div class="the-bar">
-<span class="right">@CureMeter%</span>
-<progress value="@CureMeter" max="100" ></progress> 
+    <span class="right">@CureMeter%</span>
+    <progress value="@CureMeter" max="100"></progress>
 </div>
 
 <br />
 <div class="btn">
-	<button @onclick="() => Gameloop(cells)">StartGame</button> @*Will start the game at level 1*@
+    <button @onclick="() => Gameloop(cells)">StartGame</button> @*Will start the game at level 1*@
 </div>
 <div class="btn">
-	<button @onclick="() => OneTurn(cells)">NextTurn</button> @*Performs only 1 turn*@
+    <button @onclick="() => OneTurn(cells)">NextTurn</button> @*Performs only 1 turn*@
+</div>
+
+<div class="btn">
+    <button @onclick="() => spawnEnemy()">Spawn Enemy</button> @*Spawns a single enemy*@
 </div>
 
 @code {
 
 
 
-	private GridCell[,] cells = new GridCell[30, 15];
-
-	protected override void OnInitialized()
-	{
-		cells = new GridCell[30, 15]; // [width, height], matching Grid Width="30" Height="15"
-		int id = 0;
-
-		for (int y = 0; y < cells.GetLength(1); y++)
-		{
-			for (int x = 0; x < cells.GetLength(0); x++)
-			{
-				cells[x, y] = new GridCell { Id = id++, X = x, Y = y };
-			}
-		}
-	}
-
-	// Game Loop code past this point -----------------------------------------------------------------------------------
-
-	private int CureMeter;
-	private int currency = 0;
-
-	public void Gameloop(GridCell[,] GridCells)
-	{
-
-		OneTurn(GridCells);
-
-	}
-
-	public void OneTurn(GridCell[,] GridCells)
-	{
-		ZombieTurn(GridCells);
-		TowerTurn(GridCells);
-		UpdateCure(1);
-	}
+    private GridCell[,] cells = new GridCell[30, 15];
 
 
-	private void CheckForVictory()
-	{
-		if(CureMeter >= 100)
-		{
-			PlayerWins();
-		}	
-	}
+    protected override void OnInitialized()
+    {
+        cells = new GridCell[30, 15]; // [width, height], matching Grid Width="30" Height="15"
+        int id = 0;
 
-	private void ZombieTurn(GridCell[,] GridCells)
-	{
-		//code that makes them move
-		
+        for (int y = 0; y < cells.GetLength(1); y++)
+        {
+            for (int x = 0; x < cells.GetLength(0); x++)
+            {
+                cells[x, y] = new GridCell { Id = id++, X = x, Y = y };
+            }
+        }
+    }
 
-		foreach (GridCell cell in GridCells)
-		{
-			if (cell.Occupant is Zombie zombie)
-			{
-				zombie.FindTarget();	
-			}	
-		}
+    // Game Loop code past this point -----------------------------------------------------------------------------------
 
-	}
+    private int CureMeter;
+    private int currency = 0;
 
-	private void TowerTurn(GridCell[,] GridCells)
-	{
-		foreach (GridCell cell in GridCells)
-		{
-			if (cell.Occupant is Tower tower)
-			{
-				tower.FindTarget(); //Targeting system
+    public void Gameloop(GridCell[,] GridCells)
+    {
 
-			}
-		}
-	
-	}
+        OneTurn(GridCells);
 
-	private void PlayerWins() { }
-	private void Playerloses() { }
+    }
 
-	private void UpdateCure(int change)
-	{
-			
-		CureMeter += change;
-		if (CureMeter <= 0)
-		{
-			CureMeter = 0;
-		}
-		else if (CureMeter >= 100)
-		{
-			CureMeter = 100;
-		}
-		
-	}
-
-	
+    public void OneTurn(GridCell[,] GridCells)
+    {
+        //spawn zombies
+        ZombieTurn(GridCells);
+        TowerTurn(GridCells);
+        UpdateCure(1);
+    }
 
 
+    private void CheckForVictory()
+    {
+        if (CureMeter >= 100)
+        {
+            PlayerWins();
+        }
+    }
+
+    private void ZombieTurn(GridCell[,] GridCells)
+    {
+        //code that makes them move
 
 
+        // Gets a snapshot of the current zombie occupied cells
+        var zombieCells = cells.Cast<GridCell>()
+                              .Where(c => c.Occupant is Zombie)
+                              .ToList();
+
+        foreach (GridCell cell in zombieCells)
+        {
+            //This shouldn't be needed, but you never know
+            if (cell.Occupant is not Zombie zombie) continue;
+
+            zombie.FindTarget();
+
+            // Leave the current cell before moving
+            cell.Occupant = null;
+
+            bool atEnd = zombie.Move();
+
+            // Place it on its new cell
+            cells[zombie.X, zombie.Y].Occupant = zombie;
+
+            if (atEnd)
+            {
+                // Reached the end of the path; handle home base here
+            }
+        }
+
+    }
+
+    private void TowerTurn(GridCell[,] GridCells)
+    {
+        foreach (GridCell cell in GridCells)
+        {
+            if (cell.Occupant is Tower tower)
+            {
+                tower.FindTarget(); //Targeting system
+
+            }
+        }
+
+    }
+
+    private void PlayerWins() { }
+    private void Playerloses() { }
+
+    private void UpdateCure(int change)
+    {
+
+        CureMeter += change;
+        if (CureMeter <= 0)
+        {
+            CureMeter = 0;
+        }
+        else if (CureMeter >= 100)
+        {
+            CureMeter = 100;
+        }
+
+    }
+
+    public void spawnEnemy()
+    {
+        
+        GridCell startCell = gridRef.findCell(gridRef.PathSequence[0].Item1, gridRef.PathSequence[0].Item2);
+        if (startCell.Occupant == null)
+        {
+            startCell.Occupant = new Zombie(startCell.X, startCell.Y, cells, gridRef.PathSequence, 0);
+        }
+        
+    }
+
+
+
+
+
+    public Grid gridRef { get; private set; }
 }
