@@ -57,6 +57,7 @@
 		ZombieTurn(GridCells);
 		TowerTurn(GridCells);
 		UpdateCure(1);
+		CheckForVictory();
 	}
 
 
@@ -65,7 +66,11 @@
 		if(CureMeter >= 100)
 		{
 			PlayerWins();
-		}	
+		}
+		// if ()
+		// {
+		// 	Playerloses();	
+		// }
 	}
 
 	private void ZombieTurn(GridCell[,] GridCells)

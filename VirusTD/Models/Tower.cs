@@ -22,17 +22,20 @@ namespace VirusTD.Models
         public int Immunity { get; set
             {
                 if (value < 0) { value = 0; }
+                else if (value > 0) { field = value; }
             }
         } = 10;
         public int Illness { get; set 
             {
                 if (value < 0) { value = 0;}
+                else if (value > 0) { field = value; }
             }
         } = 0;
         public bool IsInfected { get; set; } = false;
         public int AttackDamage { get; set 
             {
                 if (value < 0) { value = 1; }
+                else if (value > 0) { field = value; }
             }
         } = 4;
         public int Cost { get; set; } = 10;
@@ -46,6 +49,11 @@ namespace VirusTD.Models
 
         public void FindTarget()
         {
+            //foreach (GridCell cell in GridCell) 
+            //{
+            //    if(cell.Occupant)
+            //}
+
             foreach (GridCell cell in TheGrid)
             {
                 if (cell.Occupant is Zombie zombie)
