@@ -17,7 +17,7 @@
         //start money at the beginning of a level
 
         //Cure meter increase 1% every turn and random event increase or decrease the meter with story reason being displayed
-        //cure meter reaches  100% and player wins the level
+        //cure meter reaches  100% and player wins the level (complete)
 
         //zombied drop money based on their health
         //shop has 1 time use military funding

@@ -1,5 +1,6 @@
-﻿using VirusTD.Interfaces;
+﻿using System.Collections;
 using System.Diagnostics;
+using VirusTD.Interfaces;
 
 namespace VirusTD.Models
 {
@@ -49,41 +50,72 @@ namespace VirusTD.Models
 
         public void FindTarget()
         {
-            //foreach (GridCell cell in GridCell) 
-            //{
-            //    if(cell.Occupant)
-            //}
 
-            foreach (GridCell cell in TheGrid)
+            if (IsInfected)
             {
-                if (cell.Occupant is Zombie zombie)
+
+                foreach (GridCell cell in TheGrid)
                 {
-
-
-                    if (IsWithinRange(zombie))
+                    if (cell.Occupant is Tower tower)
                     {
-
-                        HitZombie(zombie);
-                        if (zombie.health <= 0)
+                        if (TowerIsWithinRange(tower))
                         {
-                            cell.Occupant = null;
+                            AttackTower(tower);
                         }
                     }
-                    
+                }
+
+            }
+            else 
+            {
+
+                foreach (GridCell cell in TheGrid)
+                {
+                    if (cell.Occupant is Zombie zombie)
+                    {
+
+
+                        if (ZombieIsWithinRange(zombie))
+                        {
+
+                            HitZombie(zombie);
+                            if (zombie.health <= 0)
+                            {
+                                cell.Occupant = null;
+                            }
+                        }
+
+
+                    }
+
 
                 }
 
-
             }
+
+            
+
+            
         }
 
-        public bool IsWithinRange(Zombie zombie) 
+        public bool ZombieIsWithinRange(Zombie zombie) 
         {
             if ((zombie.X <= HighXRange && zombie.X >= LowXRange) && (zombie.Y <= HighYRange && zombie.Y >= LowYRange)) 
             {
                 return true;
             }
             
+
+            return false;
+        }
+
+        public bool TowerIsWithinRange(Tower tower)
+        {
+            if ((tower.X <= HighXRange && tower.X >= LowXRange) && (tower.Y <= HighYRange && tower.Y >= LowYRange))
+            {
+                return true;
+            }
+
 
             return false;
         }
@@ -95,12 +127,18 @@ namespace VirusTD.Models
                                    
         }
 
+        public void AttackTower(Tower tower)
+        {
+            tower.Illness += AttackDamage;
+            tower.CheckInfected();
+        }
+
         public void CheckInfected() 
         {
             if (Illness > Immunity)
             {
                 IsInfected = true;
-                Radius = 0;
+                
             }
             else if (Illness < Immunity) 
             {
