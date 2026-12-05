@@ -39,14 +39,10 @@ namespace VirusTD.Models
 
                     if (IsWithinRange(tower))
                     {
-
                         AttackTower(tower);
-                        if (tower.Illness <= 0)
-                        {
-                            cell.Occupant = null;
-                        }
+                        
                     }
-                    else { }
+                    
 
                 }
 
@@ -65,18 +61,12 @@ namespace VirusTD.Models
             return false;
         }
 
-        public void IsHitBy(Tower tower) 
-        {
-            this.health -= tower.AttackDamage;
-            if (this.health <= 0) 
-            {
-           //     TheGrid
-            }
-        }
+       
 
         public void AttackTower(Tower tower)
         {
             tower.Illness += tower.Illness + attack;
+            tower.CheckInfected();
         }
         static Random rand = new Random();
         public class BasicEnemy

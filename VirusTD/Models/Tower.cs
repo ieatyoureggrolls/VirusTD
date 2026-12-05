@@ -61,7 +61,7 @@ namespace VirusTD.Models
                             cell.Occupant = null;
                         }
                     }
-                    else { }
+                    
 
                 }
 
@@ -83,9 +83,8 @@ namespace VirusTD.Models
         public void HitZombie(Zombie zombie) 
         {
 
-            zombie.IsHitBy(this);
-            
-            
+            zombie.health -= this.AttackDamage;
+                                   
         }
 
         public void CheckInfected() 
@@ -101,14 +100,7 @@ namespace VirusTD.Models
             }
         }
 
-        public void IsHitby(Zombie enemy) 
-        {
-
-           // Illness += enemy.attack;
-          //  CheckInfected();
-          
-        }
-
+        
      
         public void Quarantined() 
         {
