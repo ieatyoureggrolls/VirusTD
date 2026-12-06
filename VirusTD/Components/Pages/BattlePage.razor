@@ -159,7 +159,7 @@
     private async Task RunGameLoop()
     {
         using var timer = new PeriodicTimer(
-            TimeSpan.FromSeconds(1)
+            TimeSpan.FromSeconds(0.3)
         );
 
         while (currentState == GameState.WaveInProgress)
@@ -283,17 +283,18 @@
 
     }
 
-   
 
-    public void spawnEnemy(int waveNumber = 0)
+
+    public bool spawnEnemy(int waveNumber = 0)
     {
-        
+
         GridCell startCell = gridRef.findCell(gridRef.PathSequence[0].Item1, gridRef.PathSequence[0].Item2);
         if (startCell.Occupant == null)
         {
             startCell.Occupant = new Zombie(startCell.X, startCell.Y, cells, gridRef.PathSequence, 0, waveNumber);
         }
-        
+
+        return true;
     }
 
     public async ValueTask DisposeAsync()
