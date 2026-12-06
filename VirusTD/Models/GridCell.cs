@@ -33,7 +33,7 @@ namespace VirusTD
         }
         public int Health { get; set
             {
-                if (Health == 0)
+                if (Health <= 0)
                 {
                     alive = false;
                 }
@@ -48,7 +48,7 @@ namespace VirusTD
             } 
         public bool alive = true;
 
-        public void getAttacked(int damage)
+        public void GetAttacked(int damage)
         {
             Health -= damage;  
         }

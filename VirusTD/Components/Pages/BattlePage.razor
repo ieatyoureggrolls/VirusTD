@@ -13,7 +13,36 @@
     <progress value="@CureMeter" max="100"></progress>
 </div>
 
-<br />
+<div class="flex">
+<p>Wave: @currentWave</p>
+<p>Zombies spawned: @zombiesSpawned / @zombiesPerWave</p>
+<p>Active zombies: @ActiveZombies</p>
+<p>Currency: @currency</p>
+
+
+
+<div class="btn">
+    @if (currentState == GameState.NotStarted)
+    {
+        <button @onclick="StartGame">
+            Start Game
+        </button>
+    }
+    else if (currentState == GameState.Preparation)
+    {
+        <button @onclick="StartWave">
+            Start Wave @(currentWave + 1)
+        </button>
+    }
+    else if (currentState == GameState.WaveInProgress)
+    {
+        <button @onclick="() => OneTurn(cells)">
+            Next Turn
+        </button>
+    }
+</div>
+
+
 <div class="btn">
     <button @onclick="() => Gameloop(cells)">StartGame</button> @*Will start the game at level 1*@
 </div>
@@ -25,6 +54,7 @@
     <button @onclick="() => spawnEnemy()">Spawn Enemy</button> @*Spawns a single enemy*@
 </div>
 
+</div>
 @code {
 
 
@@ -50,35 +80,121 @@
 
     private int CureMeter;
     private int currency = 0;
+    private GameState currentState = GameState.NotStarted;
+    private int currentWave;
+
+    // Waver Configuration
+    private int zombiesPerWave = 10;
+    private int zombiesSpawned = 0;
+
+    // Spwan delay
+    private int spawnDelay = 3;
+    private int spawnTimer = 0;
+
+    // Zombie Count
+    private int ActiveZombies => cells.Cast<GridCell>().Count(c => c.Occupant is Zombie);
+
+    private void StartWave()
+    {
+        if (currentState != GameState.Preparation) return;
+
+        currentWave++;
+
+        zombiesSpawned = 0;
+        spawnTimer = spawnDelay;
+
+        // increases number of zombies by wave
+        zombiesPerWave = 10 + (currentWave - 1) * 2;
+
+        currentState = GameState.WaveInProgress;
+    }
+
+    private void WaveManager()
+    {
+        if (currentState != GameState.WaveInProgress) return;
+
+        // Have all zombies spawned?
+        if (zombiesSpawned >= zombiesPerWave)
+            return;
+
+        // Wait before spawning another zombie
+        if (spawnTimer > 0)
+        {
+            spawnTimer--;
+            return;
+        }
+
+        // Spawn one zombie
+        spawnEnemy(currentWave);
+
+        zombiesSpawned++;
+
+        // Reset spawn timer
+        spawnTimer = spawnDelay;
+
+    }
+
+    private void CheckWaveComplete()
+    {
+        // all zombies have spawned and died
+        if (zombiesSpawned >= zombiesPerWave && ActiveZombies == 0)
+        {
+            currentState = GameState.Preparation;
+
+            currency += 50;
+        }    
+    }
+
+    private void StartGame()
+    {
+        currentWave = 0;
+        CureMeter = 0;
+        currency = 100;
+
+    currentState = GameState.Preparation;
+    }
 
     public void Gameloop(GridCell[,] GridCells)
     {
+
 
         OneTurn(GridCells);
 
     }
 
-	public void OneTurn(GridCell[,] GridCells)
-	{
-		ZombieTurn(GridCells);
-		TowerTurn(GridCells);
-		UpdateCure(1);
-		CheckForVictory();
-	}
-    
 
 
-	private void CheckForVictory()
-	{
-		if(CureMeter >= 100)
-		{
-			PlayerWins();
-		}
-		// if ()
-		// {
-		// 	Playerloses();	
-		// }
-	}
+    public void OneTurn(GridCell[,] GridCells)
+    {
+
+        if (currentState != GameState.WaveInProgress) return;
+
+        WaveManager();
+
+        ZombieTurn(GridCells);
+
+        TowerTurn(GridCells);
+
+        UpdateCure(1);
+
+        CheckForVictory();
+
+        CheckWaveComplete();
+    }
+
+
+
+    private void CheckForVictory()
+    {
+        if(CureMeter >= 100)
+        {
+            PlayerWins();
+        }
+        // if ()
+        // {
+        // 	Playerloses();	
+        // }
+    }
 
 
     private void ZombieTurn(GridCell[,] GridCells)
@@ -145,13 +261,15 @@
 
     }
 
+   
+
     public void spawnEnemy(int waveNumber = 0)
     {
         
         GridCell startCell = gridRef.findCell(gridRef.PathSequence[0].Item1, gridRef.PathSequence[0].Item2);
         if (startCell.Occupant == null)
         {
-            startCell.Occupant = new Zombie(startCell.X, startCell.Y, cells, gridRef.PathSequence, 0);
+            startCell.Occupant = new Zombie(startCell.X, startCell.Y, cells, gridRef.PathSequence, 0, waveNumber);
         }
         
     }

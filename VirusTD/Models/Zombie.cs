@@ -21,13 +21,28 @@ namespace VirusTD.Models
 
         public int Index { get; set; }
 
-        public Zombie(int x, int y, GridCell[,] grid, IReadOnlyList<Tuple<int, int>> pathSequence, int index)
+        public Zombie(int x, int y, GridCell[,] grid, IReadOnlyList<Tuple<int, int>> pathSequence, int index, int difficulty = 0)
         {
             X = x;
             Y = y;
             TheGrid = grid;
             PathSequence = pathSequence;
             Index = index;
+            switch (difficulty) 
+            {
+                case 1:
+                    BasicEnemy();
+                    break;
+                case 2:
+                    EliteEnemy();
+                    break;
+                case 3:
+                    BossEnemy();
+                    break;
+               default:
+                    BasicEnemy();
+                    break;
+            }
 
         }
 
@@ -105,26 +120,26 @@ namespace VirusTD.Models
         }
 
         static Random rand = new Random();
-        public class BasicEnemy
+        public void BasicEnemy()
         {
-            int health = rand.Next(1, 4);
-            int attack = rand.Next(0, 3);
-            int speed = 3;
+             health = rand.Next(1, 4);
+             attack = rand.Next(0, 3);
+           // int speed = 3;
         }
 
 
-        public class EliteEnemy()
+        public void EliteEnemy()
         {
-            int health = rand.Next(10, 20);
-            int attack = rand.Next(1, 11);
-            int speed = 2;
+             health = rand.Next(10, 20);
+             attack = rand.Next(1, 11);
+           // int speed = 2;
         }
 
-        public class BossEnemy()
+        public void BossEnemy()
         {
-            int health = rand.Next(30, 51);
-            int attack = rand.Next(12, 26);
-            int speed = 1;
+             health = rand.Next(30, 51);
+             attack = rand.Next(12, 26);
+            //int speed = 1;
         }
     }
 }
