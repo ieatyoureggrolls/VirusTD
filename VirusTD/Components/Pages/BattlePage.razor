@@ -1,5 +1,6 @@
 ﻿@page "/Battle"
 @rendermode InteractiveServer
+@implements IAsyncDisposable
 @using VirusTD.Models;
 
 <PageTitle>Battle</PageTitle>
@@ -36,16 +37,12 @@
     }
     else if (currentState == GameState.WaveInProgress)
     {
-        <button @onclick="() => OneTurn(cells)">
-            Next Turn
-        </button>
+        <p>Wave in Progress</p>
     }
 </div>
 
 
-<div class="btn">
-    <button @onclick="() => Gameloop(cells)">StartGame</button> @*Will start the game at level 1*@
-</div>
+
 <div class="btn">
     <button @onclick="() => OneTurn(cells)">NextTurn</button> @*Performs only 1 turn*@
 </div>
@@ -82,6 +79,7 @@
     private int currency = 0;
     private GameState currentState = GameState.NotStarted;
     private int currentWave;
+    private CancellationTokenSource gameCancellation = new(); //used to prevent the autolooping when not on the right page
 
     // Waver Configuration
     private int zombiesPerWave = 10;
@@ -94,7 +92,7 @@
     // Zombie Count
     private int ActiveZombies => cells.Cast<GridCell>().Count(c => c.Occupant is Zombie);
 
-    private void StartWave()
+    private async Task StartWave()
     {
         if (currentState != GameState.Preparation) return;
 
@@ -104,9 +102,11 @@
         spawnTimer = spawnDelay;
 
         // increases number of zombies by wave
-        zombiesPerWave = 10 + (currentWave - 1) * 2;
+        zombiesPerWave = 10 + (currentWave - 1) * 5;
 
         currentState = GameState.WaveInProgress;
+
+        await RunGameLoop();
     }
 
     private void WaveManager()
@@ -141,7 +141,7 @@
         {
             currentState = GameState.Preparation;
 
-            currency += 50;
+            currency += zombiesPerWave * 5;
         }    
     }
 
@@ -151,15 +151,37 @@
         CureMeter = 0;
         currency = 100;
 
-    currentState = GameState.Preparation;
+        currentState = GameState.Preparation;
     }
 
-    public void Gameloop(GridCell[,] GridCells)
+
+
+    private async Task RunGameLoop()
     {
+        using var timer = new PeriodicTimer(
+            TimeSpan.FromSeconds(1)
+        );
 
+        while (currentState == GameState.WaveInProgress)
+        {
+            try
+            {
+                if (!await timer.WaitForNextTickAsync(gameCancellation.Token))
+                    break;
+            }
+            catch (OperationCanceledException)
+            {
+                break;
+            }
 
-        OneTurn(GridCells);
+            await InvokeAsync(() =>{if (currentState != GameState.WaveInProgress)
+                    return;
 
+                OneTurn(cells);
+
+                StateHasChanged();
+            });
+        }
     }
 
 
@@ -274,7 +296,11 @@
         
     }
 
-
+    public async ValueTask DisposeAsync()
+    {
+        await gameCancellation.CancelAsync();
+        gameCancellation.Dispose();
+    }
 
 
 
