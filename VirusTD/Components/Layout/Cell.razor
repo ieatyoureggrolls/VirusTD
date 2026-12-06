@@ -77,7 +77,7 @@
 
     private string checkInfected()
     {
-        if (Data.Occupant is Tower tower && tower.Illness > 0)
+        if (Data.Occupant is Tower tower && tower.Illness > tower.Immunity)
         {
             return "infected";
         }
