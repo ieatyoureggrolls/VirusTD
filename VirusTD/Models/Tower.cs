@@ -39,6 +39,25 @@ namespace VirusTD.Models
                 else if (value > 0) { field = value; }
             }
         } = 4;
+
+        public int healthyDamage
+        {
+            get; set
+            {
+                if (value < 0) { value = 1; }
+                else if (value > 0) { field = value; }
+            }
+        } = 4;
+
+        public int infectedDamage
+        {
+            get; set
+            {
+                if (value < 0) { value = 1; }
+                else if (value > 0) { field = value; }
+            }
+        } = 1;
+
         public int Cost { get; set; } = 10;
         public int Radius { get; set; } = 2;
 
@@ -138,11 +157,12 @@ namespace VirusTD.Models
             if (Illness > Immunity)
             {
                 IsInfected = true;
-                
+                AttackDamage = infectedDamage;
             }
             else if (Illness < Immunity) 
             {
                 IsInfected = false;
+                AttackDamage = healthyDamage;
             }
         }
 
