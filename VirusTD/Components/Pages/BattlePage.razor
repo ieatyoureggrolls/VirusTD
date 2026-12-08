@@ -10,8 +10,8 @@
 <Grid @ref="gridRef" Width="30" Height="15" GridCells="@cells" />
 
 <div class="the-bar">
-    <span class="right">@CureMeter%</span>
-    <progress value="@CureMeter" max="100"></progress>
+    <span class="right">@VisibleCureMeter%</span>
+    <progress value="@VisibleCureMeter" max="100"></progress>
 </div>
 
 <div class="flex">
@@ -75,7 +75,9 @@
 
     // Game Loop code past this point -----------------------------------------------------------------------------------
 
-    private int CureMeter;
+    private int VisibleCureMeter;
+    private float CureMeter;
+    private float CureProgression = 0.5f;
     private int currency = 0;
     private GameState currentState = GameState.NotStarted;
     private int currentWave;
@@ -197,7 +199,7 @@
 
         TowerTurn(GridCells);
 
-        UpdateCure(1);
+        UpdateCure(CureProgression);
 
         CheckForVictory();
 
@@ -268,10 +270,10 @@
     private void PlayerWins() { }
     private void Playerloses() { }
 
-    private void UpdateCure(int change)
+    private void UpdateCure(float change)
     {
-
         CureMeter += change;
+        VisibleCureMeter = Convert.ToInt16(CureMeter); 
         if (CureMeter <= 0)
         {
             CureMeter = 0;

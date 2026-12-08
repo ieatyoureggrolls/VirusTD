@@ -58,6 +58,7 @@ namespace VirusTD.Models
             }
         } = 1;
 
+        public int health { get; set; } = 10;
         public int Cost { get; set; } = 10;
         public int Radius { get; set; } = 2;
 
@@ -79,7 +80,7 @@ namespace VirusTD.Models
                     {
                         if (TowerIsWithinRange(tower))
                         {
-                            AttackTower(tower);
+                            InfectedAttacksTower(tower);
                         }
                     }
                 }
@@ -90,9 +91,22 @@ namespace VirusTD.Models
 
                 foreach (GridCell cell in TheGrid)
                 {
+
+                    if (cell.Occupant is Tower tower && tower.IsInfected == true)
+                    {
+                        if (TowerIsWithinRange(tower))
+                        {
+                            AttacksInfectedtower(tower);
+                            if (tower.health <= 0)
+                            {
+                                cell.Occupant = null;
+                            }
+                        }
+                    }
+
                     if (cell.Occupant is Zombie zombie)
                     {
-
+                                               
 
                         if (ZombieIsWithinRange(zombie))
                         {
@@ -142,14 +156,20 @@ namespace VirusTD.Models
         public void HitZombie(Zombie zombie) 
         {
 
-            zombie.health -= this.AttackDamage;
+            zombie.health -= AttackDamage;
                                    
         }
 
-        public void AttackTower(Tower tower)
+        public void InfectedAttacksTower(Tower tower)
         {
             tower.Illness += AttackDamage;
             tower.CheckInfected();
+        }
+
+        public void AttacksInfectedtower(Tower tower)
+        {
+            tower.health -= AttackDamage;
+            
         }
 
         public void CheckInfected() 
