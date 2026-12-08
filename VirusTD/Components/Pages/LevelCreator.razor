@@ -15,10 +15,10 @@
     <button @onclick="() => SaveAsync(mapName)">Save Map</button>
     <button @onclick="() => SavePathAsync(mapName,pathCellLocationList)">Save Map path</button>
     <button @onclick="() => saveMapToDatabase(mapName)">Save Map to Database</button>
-    <button @onclick="() => HorizontalPathSegment(pathCellLocationList, startCell, getEndPathHor(cells, startCell))">Horizontal Path Segment test</button>
-    <button @onclick="() => VerticalPathSegment(pathCellLocationList, startCell, getEndPathVer(cells, startCell))">Vertical Path Segment test</button>
-    <button @onclick="() => HorizontalPathSegmentReverse(pathCellLocationList, startCell, getEndPathHor(cells, startCell))">Horizontal Path Segment Reverse test</button>
-    <button @onclick="() => VerticalPathSegmentReverse(pathCellLocationList, startCell, getEndPathVer(cells, startCell))">Vertical Path Segment Reverse test</button>
+    <button @onclick="() => HorizontalPathSegment(pathCellLocationList, startCell, getEndPathHor(cells, startCell))">Horizontal Path Segment</button>
+    <button @onclick="() => VerticalPathSegment(pathCellLocationList, startCell, getEndPathVer(cells, startCell))">Vertical Path Segment</button>
+    <button @onclick="() => HorizontalPathSegmentReverse(pathCellLocationList, startCell, getEndPathHor(cells, startCell))">Horizontal Path Segment Reverse</button>
+    <button @onclick="() => VerticalPathSegmentReverse(pathCellLocationList, startCell, getEndPathVer(cells, startCell))">Vertical Path Segment Reverse</button>
     <button @onclick="() => StartCell()">Get and set Start Cell</button>
     <button @onclick="() => checkForDuplicates(pathCellLocationList)">Check for Duplicates</button>
     <button @onclick="DisplayGridPath">Display Path Sequence</button>
