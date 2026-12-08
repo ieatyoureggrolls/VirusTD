@@ -1,5 +1,5 @@
 ﻿<!-- sets the divs class to cell (its current type) Right now it only switches between path and buildable, I will change later-->
-<div class="cell @(getCellType()) @CheckForOccupant() @checkInfected()"
+<div class="cell @(getCellType()) @CheckForOccupant() @checkInfected()" id="@damageState()"
      tabindex="0"
      @onclick="HandleClick"
      @onfocus="HandleClick"
@@ -82,5 +82,10 @@
             return "infected";
         }
         return "";
+    }
+
+    private bool damageState()
+    {
+        throw new NotImplementedException();
     }
 }

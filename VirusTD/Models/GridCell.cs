@@ -49,17 +49,22 @@ namespace VirusTD
             }
         }
         
-        public int gainMoney 
-        { get; set
-            {
-                Money += Zombie.moneyEarn;
-            } 
-        }
+       
         public bool alive = true;
 
         public void GetAttacked(int damage)
         {
             Health -= damage;  
+        }
+
+        public void gainMoney(int amount)
+        {
+            Money += amount;
+        }
+
+        public void deductMoney(int amount)
+        {
+            Money -= amount;
         }
     }
 }

@@ -15,13 +15,24 @@ namespace VirusTD.Models
         public IReadOnlyList<Tuple<int, int>> PathSequence;
 
         public bool explode;
-        public int health = 5;
+        public int health
+        {
+            get; set
+            {
+                if(health <= 0)
+                {
+                    death(homeBase);
+                }
+            }
+        } = 5;
         public int ExplodeDamage;
         public int attack = 1;
 
         public static int moneyEarn;
 
         public int Index { get; set; }
+
+        private HomeBase homeBase;
 
         public Zombie(int x, int y, GridCell[,] grid, IReadOnlyList<Tuple<int, int>> pathSequence, int index, int difficulty = 0)
         {
@@ -30,6 +41,7 @@ namespace VirusTD.Models
             TheGrid = grid;
             PathSequence = pathSequence;
             Index = index;
+            homeBase = findHomeBase();
             switch (difficulty) 
             {
                 case 1:
@@ -53,6 +65,11 @@ namespace VirusTD.Models
             }
 
         }
+
+        
+        
+
+
 
         public int Radius { get; set; } = 1;
 
@@ -80,6 +97,7 @@ namespace VirusTD.Models
 
             }
         }
+        
 
         public bool IsWithinRange(Tower tower)
         {
@@ -121,10 +139,22 @@ namespace VirusTD.Models
             }
             
         }
-
-        private void DamageHomeBase()
+        public  HomeBase findHomeBase()
         {
-            
+            HomeBase homeBase = null;
+            foreach (GridCell cell in TheGrid)
+            {
+                if(cell.Type == CellType.HomeBase)
+                {
+                    homeBase = (HomeBase?)cell;
+                }
+            }
+            return homeBase;
+        }
+
+        private void DamageHomeBase(HomeBase homeBase)
+        {
+            homeBase.GetAttacked(health / 2);
         }
 
         static Random rand = new Random();
@@ -147,7 +177,13 @@ namespace VirusTD.Models
         {
              health = rand.Next(30, 51);
              attack = rand.Next(12, 26);
-            moneyEarn = (health / 50) + 1;
+            moneyEarn = 5;
+        }
+
+        public void death(HomeBase homeBase)
+        {
+            
+            homeBase.gainMoney(moneyEarn);
         }
     }
 }
