@@ -37,9 +37,15 @@ namespace VirusTD.Models
                     EliteEnemy();
                     break;
                 case 3:
+                    EliteEnemy(); 
+                    break;
+                case 4:
                     BossEnemy();
                     break;
-               default:
+                case 5:
+                    BossEnemy();
+                    break;
+                default:
                     BasicEnemy();
                     break;
             }
