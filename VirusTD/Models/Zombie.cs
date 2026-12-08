@@ -45,22 +45,22 @@ namespace VirusTD.Models
             switch (difficulty) 
             {
                 case 1:
-                    BasicEnemy();
+                    BasicEnemy(difficulty);
                     break;
                 case 2:
-                    EliteEnemy();
+                    EliteEnemy(difficulty);
                     break;
                 case 3:
-                    EliteEnemy(); 
+                    EliteEnemy(difficulty); 
                     break;
                 case 4:
-                    BossEnemy();
+                    EliteEnemy(difficulty);
                     break;
                 case 5:
-                    BossEnemy();
+                    BossEnemy(difficulty);
                     break;
                 default:
-                    BasicEnemy();
+                    BossEnemy(difficulty);
                     break;
             }
 
@@ -158,24 +158,25 @@ namespace VirusTD.Models
         }
 
         static Random rand = new Random();
-        public void BasicEnemy()
+        public void BasicEnemy(int wavenumber)
         {
-             health = rand.Next(1, 8);
-             attack = rand.Next(0, 3);
+            health = Convert.ToInt16(rand.Next(1, 8) * ((wavenumber / 3) + 1));
+            attack = rand.Next(0, 3);
             moneyEarn = (health / 50) + 1;
         }
 
 
-        public void EliteEnemy()
+        public void EliteEnemy(int wavenumber)
         {
-             health = rand.Next(10, 20);
-             attack = rand.Next(1, 11);
+            health = Convert.ToInt16(rand.Next(10, 20) * ((wavenumber / 3) + 1));
+            attack = rand.Next(1, 11);
             moneyEarn = (health / 50) + 1;
         }
 
-        public void BossEnemy()
+        public void BossEnemy(int wavenumber)
         {
-             health = rand.Next(30, 51);
+
+             health = Convert.ToInt16(rand.Next(30, 51) * ((wavenumber / 3) + 1));
              attack = rand.Next(12, 26);
             moneyEarn = 5;
         }
