@@ -19,6 +19,8 @@ namespace VirusTD.Models
         public int ExplodeDamage;
         public int attack = 1;
 
+        public static int moneyEarn;
+
         public int Index { get; set; }
 
         public Zombie(int x, int y, GridCell[,] grid, IReadOnlyList<Tuple<int, int>> pathSequence, int index, int difficulty = 0)
@@ -124,7 +126,7 @@ namespace VirusTD.Models
         {
              health = rand.Next(1, 4);
              attack = rand.Next(0, 3);
-           // int speed = 3;
+            moneyEarn = (health / 50) + 1;
         }
 
 
@@ -132,14 +134,14 @@ namespace VirusTD.Models
         {
              health = rand.Next(10, 20);
              attack = rand.Next(1, 11);
-           // int speed = 2;
+            moneyEarn = (health / 50) + 1;
         }
 
         public void BossEnemy()
         {
              health = rand.Next(30, 51);
              attack = rand.Next(12, 26);
-            //int speed = 1;
+            moneyEarn = (health / 50) + 1;
         }
     }
 }

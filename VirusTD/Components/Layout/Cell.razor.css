@@ -30,7 +30,7 @@
         background-repeat: no-repeat;
     }
 
-    .cell.base {
+    .cell.homebase {
         background-image: url("/Images/Base.png");
         background-size: cover;
         background-position: center;
@@ -57,9 +57,6 @@
     }
     .cell.pathEnd{
         background: #000000;
-    }
-    .cell.homebase {
-        background: #0026ff;
     }
     .cell.selected,
     .cell:focus {

@@ -1,4 +1,5 @@
 ﻿using VirusTD.Interfaces;
+using VirusTD.Models;
 
 namespace VirusTD
 {
@@ -38,14 +39,22 @@ namespace VirusTD
                     alive = false;
                 }
             } }
-        public int Money { get; set 
+        public int Money 
+        { get; set 
             {
                 if (Money < 0)
                 {
                     Money = 0;
                 }
             }
+        }
+        
+        public int gainMoney 
+        { get; set
+            {
+                Money += Zombie.moneyEarn;
             } 
+        }
         public bool alive = true;
 
         public void GetAttacked(int damage)
