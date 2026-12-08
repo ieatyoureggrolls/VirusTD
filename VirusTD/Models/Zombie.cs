@@ -128,7 +128,7 @@ namespace VirusTD.Models
         static Random rand = new Random();
         public void BasicEnemy()
         {
-             health = rand.Next(1, 4);
+             health = rand.Next(1, 8);
              attack = rand.Next(0, 3);
            // int speed = 3;
         }
