@@ -39,7 +39,15 @@
     {
         <p>Wave in Progress</p>
     }
+            
 </div>
+
+<div class="btn">
+        <button @onclick="CureAll">
+            Cure All
+        </button>
+</div>
+
 
 
 
@@ -299,4 +307,28 @@
 
 
     public Grid gridRef { get; private set; }
+
+    private void CureAll()
+    {
+
+        var towerCells = cells.Cast<GridCell>()
+                              .Where(c => c.Occupant is Tower)
+                              .ToList();
+
+        if (CureMeter >= 10)
+        {
+            CureMeter -= 10;
+            foreach (GridCell cell in towerCells) 
+            {
+                if (cell.Occupant is Tower tower)
+                {
+                    tower.CureInfection();
+                   
+                }
+
+            }
+        }
+        
+    }
+
 }
