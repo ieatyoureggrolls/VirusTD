@@ -29,6 +29,20 @@ namespace VirusTD.Components.Layout
         //Reference this for the path sequence. It lists the corridnates of each path cell in sequential ordet. The start cell is the first in the list, the second cell is the second in the list, etc
         public IReadOnlyList<Tuple<int, int>> PathSequence => pathSequence;
 
+        public HomeBase homeBase => FindHomeBase();
+
+        public HomeBase FindHomeBase()
+        {
+            foreach (GridCell cell in GridCells)
+            {
+                if (cell.Type == CellType.HomeBase)
+                {
+                    return (HomeBase) cell;
+                }
+            }
+            return null;
+        }
+
 
 
 

@@ -11,29 +11,37 @@ namespace VirusTD.Models
 
         public int Y { get; set; }
         public int X { get; set; }
+        static HomeBase homeBase { get; set; }
 
         public Tower(int x, int y, GridCell[,] grid)
         {
             Y = y;
             X = x;
             TheGrid = grid;
+
         }
 
-       
-        public int Immunity { get; set
+
+        public int Immunity
+        {
+            get; set
             {
                 if (value < 0) { value = 0; }
                 else if (value > 0) { field = value; }
             }
         } = 10;
-        public int Illness { get; set 
+        public int Illness
+        {
+            get; set
             {
-                if (value < 0) { value = 0;}
+                if (value < 0) { value = 0; }
                 else if (value > 0) { field = value; }
             }
         } = 0;
         public bool IsInfected { get; set; } = false;
-        public int AttackDamage { get; set 
+        public int AttackDamage
+        {
+            get; set
             {
                 if (value < 0) { value = 1; }
                 else if (value > 0) { field = value; }
@@ -86,7 +94,7 @@ namespace VirusTD.Models
                 }
 
             }
-            else 
+            else
             {
 
                 foreach (GridCell cell in TheGrid)
@@ -106,7 +114,7 @@ namespace VirusTD.Models
 
                     if (cell.Occupant is Zombie zombie)
                     {
-                                               
+
 
                         if (ZombieIsWithinRange(zombie))
                         {
@@ -114,6 +122,7 @@ namespace VirusTD.Models
                             HitZombie(zombie);
                             if (zombie.health <= 0)
                             {
+                                zombie.death(homeBase);
                                 cell.Occupant = null;
                             }
                         }
@@ -126,18 +135,20 @@ namespace VirusTD.Models
 
             }
 
-            
 
-            
+
+
         }
 
-        public bool ZombieIsWithinRange(Zombie zombie) 
+
+
+        public bool ZombieIsWithinRange(Zombie zombie)
         {
-            if ((zombie.X <= HighXRange && zombie.X >= LowXRange) && (zombie.Y <= HighYRange && zombie.Y >= LowYRange)) 
+            if ((zombie.X <= HighXRange && zombie.X >= LowXRange) && (zombie.Y <= HighYRange && zombie.Y >= LowYRange))
             {
                 return true;
             }
-            
+
 
             return false;
         }
@@ -153,11 +164,11 @@ namespace VirusTD.Models
             return false;
         }
 
-        public void HitZombie(Zombie zombie) 
+        public void HitZombie(Zombie zombie)
         {
 
             zombie.health -= AttackDamage;
-                                   
+
         }
 
         public void InfectedAttacksTower(Tower tower)
@@ -169,26 +180,26 @@ namespace VirusTD.Models
         public void AttacksInfectedtower(Tower tower)
         {
             tower.health -= AttackDamage;
-            
+
         }
 
-        public void CheckInfected() 
+        public void CheckInfected()
         {
             if (Illness > Immunity)
             {
                 IsInfected = true;
                 AttackDamage = infectedDamage;
             }
-            else if (Illness < Immunity) 
+            else if (Illness < Immunity)
             {
                 IsInfected = false;
                 AttackDamage = healthyDamage;
             }
         }
 
-        
-     
-        public void Quarantined() 
+
+
+        public void Quarantined()
         {
 
             Illness--;
@@ -196,7 +207,6 @@ namespace VirusTD.Models
 
         }
 
-        
 
     }
 }
