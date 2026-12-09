@@ -18,13 +18,15 @@ else
 
     <Grid @ref="gridRef" Width="30" Height="15" GridCells="@cells" />
 
-    <div>
+    <div class="health-bars">
     <p>Home Base Health: @gridRef?.homeBase?.Health</p>
-    </div>
 
     <div class="the-bar">
+        
         <span class="right">@VisibleCureMeter%</span>
         <progress value="@VisibleCureMeter" max="100"></progress>
+        
+    </div>
     </div>
 
     <div class="flex">

@@ -61,18 +61,24 @@ h1:focus {
 }
 /*Izak Custom Code*/
 
-.the-bar { 
+.health-bars {
     display: flex;
+    flex-direction: row;
+    justify-content: space-between;
     align-items: center;
-    margin-left: auto;
-    width: 15%;
-    height: 25px
-    
+    gap: 20px;
 }
 
-.right 
-{
-    text-align:right;
+.the-bar {
+    display: flex;
+    align-items: center;
+    width: 15%;
+    height: 25px;
+    gap: 5px;
+}
+
+.right {
+    text-align: right;
 }
 
 .flex {
