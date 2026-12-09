@@ -1,5 +1,6 @@
-﻿using VirusTD.Interfaces;
-using System.Diagnostics;
+﻿using System.Diagnostics;
+using VirusTD.Components.Layout;
+using VirusTD.Interfaces;
 
 namespace VirusTD.Models
 {
@@ -17,13 +18,8 @@ namespace VirusTD.Models
         public bool explode;
         public int health
         {
-            get; set
-            {
-                if(health <= 0)
-                {
-                    death(homeBase);
-                }
-            }
+            get; set;
+            
         } = 5;
         public int ExplodeDamage;
         public int attack = 1;
@@ -32,16 +28,15 @@ namespace VirusTD.Models
 
         public int Index { get; set; }
 
-        private HomeBase homeBase;
 
         public Zombie(int x, int y, GridCell[,] grid, IReadOnlyList<Tuple<int, int>> pathSequence, int index, int difficulty = 0)
         {
             X = x;
             Y = y;
             TheGrid = grid;
+            
             PathSequence = pathSequence;
             Index = index;
-            homeBase = findHomeBase();
             switch (difficulty) 
             {
                 case 1:
@@ -65,6 +60,23 @@ namespace VirusTD.Models
             }
 
         }
+
+        public static HomeBase findHomeBase(GridCell[,] theGrid)
+        {
+            HomeBase homeBase = null;
+            foreach (GridCell cell in theGrid)
+            {
+                if (cell.Type == CellType.HomeBase)
+                {
+                    homeBase = (HomeBase)cell;
+                }
+            }
+            return homeBase;
+        }
+
+
+
+    
 
         
         
@@ -139,18 +151,7 @@ namespace VirusTD.Models
             }
             
         }
-        public  HomeBase findHomeBase()
-        {
-            HomeBase homeBase = null;
-            foreach (GridCell cell in TheGrid)
-            {
-                if(cell.Type == CellType.HomeBase)
-                {
-                    homeBase = (HomeBase?)cell;
-                }
-            }
-            return homeBase;
-        }
+        
 
         private void DamageHomeBase(HomeBase homeBase)
         {
@@ -187,4 +188,6 @@ namespace VirusTD.Models
             homeBase.gainMoney(moneyEarn);
         }
     }
+
+
 }
