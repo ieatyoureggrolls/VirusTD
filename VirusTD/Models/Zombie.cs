@@ -182,11 +182,11 @@ namespace VirusTD.Models
             moneyEarn = 5;
         }
 
-        public void death(HomeBase homeBase)
-        {
+        //public void death(HomeBase homeBase)
+        //{
             
-            homeBase.gainMoney(moneyEarn);
-        }
+        //    homeBase.gainMoney(moneyEarn);
+        //}
     }
 
 

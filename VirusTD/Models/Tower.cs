@@ -27,7 +27,7 @@ namespace VirusTD.Models
             get; set
             {
                 if (value < 0) { value = 0; }
-                else if (value > 0) { field = value; }
+                else if (value >= 0) { field = value; }
             }
         } = 10;
         public int Illness
@@ -35,7 +35,7 @@ namespace VirusTD.Models
             get; set
             {
                 if (value < 0) { value = 0; }
-                else if (value > 0) { field = value; }
+                else if (value >= 0) { field = value; }
             }
         } = 0;
         public bool IsInfected { get; set; } = false;
@@ -122,7 +122,7 @@ namespace VirusTD.Models
                             HitZombie(zombie);
                             if (zombie.health <= 0)
                             {
-                                zombie.death(homeBase);
+                                //zombie.death(homeBase);
                                 cell.Occupant = null;
                             }
                         }
@@ -185,7 +185,7 @@ namespace VirusTD.Models
 
         public void CheckInfected()
         {
-            if (Illness > Immunity)
+            if (Illness >= Immunity)
             {
                 IsInfected = true;
                 AttackDamage = infectedDamage;
