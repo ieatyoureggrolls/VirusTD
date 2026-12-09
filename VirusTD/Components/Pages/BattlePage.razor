@@ -6,59 +6,78 @@
 <PageTitle>Battle</PageTitle>
 <h3>Battle Page</h3>
 
+@if (isPopedUp)
+{
 
-<Grid @ref="gridRef" Width="30" Height="15" GridCells="@cells" />
+    <div>
+        <h1>@message</h1>
+    </div>
+}
+else
+{
 
-<div class="the-bar">
-    <span class="right">@VisibleCureMeter%</span>
-    <progress value="@VisibleCureMeter" max="100"></progress>
-</div>
+    <Grid @ref="gridRef" Width="30" Height="15" GridCells="@cells" />
 
-<div class="flex">
-<p>Wave: @currentWave</p>
-<p>Zombies spawned: @zombiesSpawned / @zombiesPerWave</p>
-<p>Active zombies: @ActiveZombies</p>
-<p>Currency: @currency</p>
+    <div>
+    <p>Home Base Health: @gridRef?.homeBase?.Health</p>
+    </div>
 
+    <div class="the-bar">
+        <span class="right">@VisibleCureMeter%</span>
+        <progress value="@VisibleCureMeter" max="100"></progress>
+    </div>
 
-
-<div class="btn">
-    @if (currentState == GameState.NotStarted)
-    {
-        <button @onclick="StartGame">
-            Start Game
-        </button>
-    }
-    else if (currentState == GameState.Preparation)
-    {
-        <button @onclick="StartWave">
-            Start Wave @(currentWave + 1)
-        </button>
-    }
-    else if (currentState == GameState.WaveInProgress)
-    {
-        <p>Wave in Progress</p>
-    }
-            
-</div>
-
-<div class="btn">
-        <button @onclick="CureAll">
-            Cure All
-        </button>
-</div>
+    <div class="flex">
+        <p>Wave: @currentWave</p>
+        <p>Zombies spawned: @zombiesSpawned / @zombiesPerWave</p>
+        <p>Active zombies: @ActiveZombies</p>
+        <p>Currency: @currency</p>
 
 
 
+        <div class="btn">
+            @if (currentState == GameState.NotStarted)
+            {
+                <button @onclick="StartGame">
+                    Start Game
+                </button>
+            }
+            else if (currentState == GameState.Preparation)
+            {
+                <button @onclick="StartWave">
+                    Start Wave @(currentWave + 1)
+                </button>
+            }
+            else if (currentState == GameState.WaveInProgress)
+            {
+                <p>Wave in Progress</p>
+            }
+
+        </div>
+
+        <div class="btn">
+            <button @onclick="CureAll">
+                Cure All
+            </button>
+        </div>
+
+        
+    </div>
+
+}
 
 
-</div>
+
+
+
+
 @code {
 
 
 
     private GridCell[,] cells = new GridCell[30, 15];
-
+    private bool isPopedUp = false;
+    private string message;
 
     protected override void OnInitialized()
     {
@@ -78,7 +97,7 @@
 
     private int VisibleCureMeter;
     private float CureMeter;
-    private float CureProgression = 0.5f;
+    private float CureProgression = 0.25f;
     private int currency = 0;
     private GameState currentState = GameState.NotStarted;
     private int currentWave;
@@ -196,6 +215,12 @@
 
         ZombieTurn(GridCells);
 
+        if (gridRef.homeBase.Health <= 0)
+        {
+            Playerloses();
+            return;
+        }
+
         TowerTurn(GridCells);
 
         UpdateCure(CureProgression);
@@ -209,14 +234,14 @@
 
     private void CheckForVictory()
     {
-        if(CureMeter >= 100)
+        if (CureMeter >= 100)
         {
             PlayerWins();
         }
-        // if ()
-        // {
-        // 	Playerloses();	
-        // }
+        else if (gridRef.homeBase != null && gridRef.homeBase.Health <= 0)
+        {
+            Playerloses();
+        }
     }
 
 
@@ -247,7 +272,7 @@
 
             if (atEnd)
             {
-                // Reached the end of the path; handle home base here
+                gridRef.homeBase.GetAttacked(10);
             }
         }
 
@@ -266,8 +291,18 @@
 
     }
 
-    private void PlayerWins() { }
-    private void Playerloses() { }
+    private void PlayerWins()
+    {
+        message = "Congratulations you stopped the zombie invasion";
+        isPopedUp = true;
+    }
+    private void Playerloses()
+    {
+        message = "You failed to stop the zombie invasion";    
+        isPopedUp = true;
+    }
+
+
 
     private void UpdateCure(float change)
     {

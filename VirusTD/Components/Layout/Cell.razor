@@ -49,7 +49,11 @@
 
     private string getCellType()
     {
-        if(Data.Type == CellType.PathStart)
+        if (Data is HomeBase)
+        {
+            return "homebase";
+        }
+        else if (Data.Type == CellType.PathStart)
         {
             return "pathStart";
         }
@@ -65,7 +69,7 @@
         {
             return "path";
         }
-        else if (Data.Type == CellType.Homebase)
+        else if (Data.Type == CellType.HomeBase)
         {
             return "homebase";
         }

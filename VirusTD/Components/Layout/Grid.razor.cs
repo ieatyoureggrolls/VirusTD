@@ -29,17 +29,18 @@ namespace VirusTD.Components.Layout
         //Reference this for the path sequence. It lists the corridnates of each path cell in sequential ordet. The start cell is the first in the list, the second cell is the second in the list, etc
         public IReadOnlyList<Tuple<int, int>> PathSequence => pathSequence;
 
-        public HomeBase homeBase => FindHomeBase();
+        public HomeBase? homeBase => FindHomeBase();
 
-        public HomeBase FindHomeBase()
+        public HomeBase? FindHomeBase()
         {
             foreach (GridCell cell in GridCells)
             {
-                if (cell.Type == CellType.HomeBase)
+                if (cell is HomeBase homeBase)
                 {
-                    return (HomeBase) cell;
+                    return homeBase;
                 }
             }
+
             return null;
         }
 
@@ -117,7 +118,12 @@ namespace VirusTD.Components.Layout
                     cell.Type = CellType.PathEnd;
                     break;
                 case "]":
-                    cell.Type = CellType.Homebase;
+                    GridCells[cell.X, cell.Y] = new HomeBase
+                    {
+                        Id = cell.Id,
+                        X = cell.X,
+                        Y = cell.Y
+                    };
                     break;
 
             }
@@ -201,7 +207,22 @@ namespace VirusTD.Components.Layout
                 {
                     for (int x = 0; x < Width; x++)
                     {
-                        GridCells[x, y].Type = types[typeListIndex];
+                        var type = types[typeListIndex];
+
+                        if (type == CellType.HomeBase)
+                        {
+                            GridCells[x, y] = new HomeBase
+                            {
+                                Id = GridCells[x, y].Id,
+                                X = x,
+                                Y = y
+                            };
+                        }
+                        else
+                        {
+                            GridCells[x, y].Type = type;
+                        }
+
                         typeListIndex++;
                     }
                 }

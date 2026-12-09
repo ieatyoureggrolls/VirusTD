@@ -4,7 +4,7 @@ using VirusTD.Models;
 namespace VirusTD
 {
     //Type of cell
-    public enum CellType { Buildable, Path, Homebase, PathStart, PathEnd, HomeBase}
+    public enum CellType { Buildable, Path, PathStart, PathEnd, HomeBase}
     
     public class GridCell 
     {
@@ -22,39 +22,21 @@ namespace VirusTD
 
     public class HomeBase : GridCell
     {
-        public override CellType Type
+        private int health = 100;
+
+        public int Health
         {
-            get => CellType.HomeBase;
-            set { 
-                if(Health < 0)
-                {
-                    Health = 0;
-                }
-            } 
+            get => health;
+            set => health = Math.Max(0, value);
         }
-        public int Health { get; set
-            {
-                if (Health <= 0)
-                {
-                    alive = false;
-                }
-            } }
-        public int Money 
-        { get; set 
-            {
-                if (Money < 0)
-                {
-                    Money = 0;
-                }
-            }
-        }
-        
-       
-        public bool alive = true;
+
+        public int Money { get; set; } = 0;
+
+        public bool alive => Health > 0;
 
         public void GetAttacked(int damage)
         {
-            Health -= damage;  
+            Health -= damage;
         }
 
         public void gainMoney(int amount)
@@ -64,7 +46,7 @@ namespace VirusTD
 
         public void deductMoney(int amount)
         {
-            Money -= amount;
+            Money = Math.Max(0, Money - amount);
         }
     }
 
