@@ -163,7 +163,7 @@ namespace VirusTD.Models
         {
             health = Convert.ToInt16(rand.Next(1, 8) * ((wavenumber / 3) + 1));
             attack = rand.Next(0, 3);
-            moneyEarn = (health / 50) + 1;
+            moneyEarn = (health / 50) + 2;//+1
         }
 
 
@@ -171,7 +171,7 @@ namespace VirusTD.Models
         {
             health = Convert.ToInt16(rand.Next(10, 20) * ((wavenumber / 3) + 1));
             attack = rand.Next(1, 11);
-            moneyEarn = (health / 50) + 1;
+            moneyEarn = (health / 50) + 3;//+2
         }
 
         public void BossEnemy(int wavenumber)
@@ -179,7 +179,7 @@ namespace VirusTD.Models
 
             health = Convert.ToInt16(rand.Next(30, 51) * ((wavenumber / 3) + 1));
             attack = rand.Next(12, 26);
-            moneyEarn = 5;
+            moneyEarn = 7;//5
         }
 
         public void death(HomeBase homeBase)
