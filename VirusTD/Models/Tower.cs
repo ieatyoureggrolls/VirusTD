@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Diagnostics;
+using VirusTD.Components.Layout;
 using VirusTD.Interfaces;
 
 namespace VirusTD.Models
@@ -11,7 +12,6 @@ namespace VirusTD.Models
 
         public int Y { get; set; }
         public int X { get; set; }
-        static HomeBase homeBase { get; set; }
 
         public Tower(int x, int y, GridCell[,] grid)
         {
@@ -76,7 +76,7 @@ namespace VirusTD.Models
         public int HighYRange => Math.Min(TheGrid.GetLength(1), Y + Radius);
 
 
-        public void FindTarget()
+        public void FindTarget(HomeBase homeBase)
         {
 
             if (IsInfected)
@@ -122,7 +122,7 @@ namespace VirusTD.Models
                             HitZombie(zombie);
                             if (zombie.health <= 0)
                             {
-                                //zombie.death(homeBase);
+                                zombie.death(homeBase);
                                 cell.Occupant = null;
                             }
                         }
@@ -212,6 +212,8 @@ namespace VirusTD.Models
 
 
         }
+
+
 
 
     }

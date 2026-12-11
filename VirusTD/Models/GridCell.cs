@@ -1,4 +1,5 @@
-﻿using VirusTD.Interfaces;
+﻿using System.Diagnostics;
+using VirusTD.Interfaces;
 using VirusTD.Models;
 
 namespace VirusTD
@@ -42,6 +43,7 @@ namespace VirusTD
         public void gainMoney(int amount)
         {
             Money += amount;
+            Debug.WriteLine($"Money: {Money}");
         }
 
         public void deductMoney(int amount)

@@ -8,7 +8,7 @@ namespace VirusTD.Models
     {
 
         public GridCell[,] TheGrid { get; set; }
-        
+
 
         public int X { get; set; }
         public int Y { get; set; }
@@ -19,7 +19,7 @@ namespace VirusTD.Models
         public int health
         {
             get; set;
-            
+
         } = 5;
         public int ExplodeDamage;
         public int attack = 1;
@@ -34,10 +34,10 @@ namespace VirusTD.Models
             X = x;
             Y = y;
             TheGrid = grid;
-            
+
             PathSequence = pathSequence;
             Index = index;
-            switch (difficulty) 
+            switch (difficulty)
             {
                 case 1:
                     BasicEnemy(difficulty);
@@ -46,7 +46,7 @@ namespace VirusTD.Models
                     EliteEnemy(difficulty);
                     break;
                 case 3:
-                    EliteEnemy(difficulty); 
+                    EliteEnemy(difficulty);
                     break;
                 case 4:
                     EliteEnemy(difficulty);
@@ -76,10 +76,10 @@ namespace VirusTD.Models
 
 
 
-    
 
-        
-        
+
+
+
 
 
 
@@ -100,16 +100,16 @@ namespace VirusTD.Models
                     if (IsWithinRange(tower))
                     {
                         AttackTower(tower);
-                        
+
                     }
-                    
+
 
                 }
 
 
             }
         }
-        
+
 
         public bool IsWithinRange(Tower tower)
         {
@@ -122,7 +122,7 @@ namespace VirusTD.Models
             return false;
         }
 
-       
+
 
         public void AttackTower(Tower tower)
         {
@@ -131,14 +131,14 @@ namespace VirusTD.Models
         }
 
         internal bool Move()
-            //zombie spawns with a wave number
-            
+        //zombie spawns with a wave number
+
         {
-            if(Index != PathSequence.Count)
+            if (Index != PathSequence.Count)
             {
 
-                
-                
+
+
                 this.X = PathSequence[Index].Item1;
                 this.Y = PathSequence[Index].Item2;
                 this.Index++;
@@ -149,9 +149,9 @@ namespace VirusTD.Models
                 //Is on the cell before homebase
                 return true;
             }
-            
+
         }
-        
+
 
         private void DamageHomeBase(HomeBase homeBase)
         {
@@ -177,17 +177,18 @@ namespace VirusTD.Models
         public void BossEnemy(int wavenumber)
         {
 
-             health = Convert.ToInt16(rand.Next(30, 51) * ((wavenumber / 3) + 1));
-             attack = rand.Next(12, 26);
+            health = Convert.ToInt16(rand.Next(30, 51) * ((wavenumber / 3) + 1));
+            attack = rand.Next(12, 26);
             moneyEarn = 5;
         }
 
-        //public void death(HomeBase homeBase)
-        //{
+        public void death(HomeBase homeBase)
+        {
+
+            homeBase.gainMoney(moneyEarn);
             
-        //    homeBase.gainMoney(moneyEarn);
-        //}
+
+        }
+
     }
-
-
 }
