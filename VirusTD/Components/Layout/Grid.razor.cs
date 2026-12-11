@@ -17,8 +17,15 @@ namespace VirusTD.Components.Layout
 
         [Parameter] public GridCell[,] GridCells { get; set; }
 
+   
+
         //This gets the project directory
         [Inject] private IWebHostEnvironment Env { get; set; } = default!;
+
+        //tower cost
+        private int TOWER_COST = 10;
+        //sell reduction
+        private int SELL_REDUCTION = 4;
 
         //is a property because it relies on an Inject
         private string mapDirectory => Path.Combine(Env.ContentRootPath, "Maps");
@@ -136,7 +143,16 @@ namespace VirusTD.Components.Layout
 
         private void AddTower(GridCell cell)
         {
-            cell.Occupant = new Tower(cell.X, cell.Y, GridCells);
+            Debug.WriteLine("In Add tower");
+            if(homeBase.Money >= TOWER_COST)
+            {
+                Debug.WriteLine("In if statement");
+                cell.Occupant = new Tower(cell.X, cell.Y, GridCells);
+                homeBase.deductMoney(TOWER_COST);
+                
+            }
+            StateHasChanged();
+
         }
 
 
@@ -145,6 +161,7 @@ namespace VirusTD.Components.Layout
             if (cell.Occupant != null)
             {
                 cell.Occupant = null;
+                homeBase.gainMoney(TOWER_COST - SELL_REDUCTION);
             }
         }
 
@@ -159,6 +176,7 @@ namespace VirusTD.Components.Layout
             }
             else if (cell.Type == CellType.Buildable)
             {
+                
                 AddTower(cell);
             }
             Debug.WriteLine(cell.X + " " + cell.Y);

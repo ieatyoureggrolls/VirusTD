@@ -3,6 +3,7 @@
 @inject PersistentComponentState ApplicationState
 
 <!-- The  style="grid-template-columns: repeat(@Width, 48px) tells css to make the width of all cells 48px, as well as make the cells appear in a grid format -->
+
 <div class="map-controls">
     <select @bind="@mapName">
     <option value="">-- Select Map --</option>
@@ -28,7 +29,9 @@
                   OnCellKeyDown="(args) => HandleKeyDown(args.Args, args.Cell)" />
         }
     }
+    
 </div>
+<p class="currencyCounter">Currency: @(homeBase?.Money ?? 0)</p>
 
 @code {
     

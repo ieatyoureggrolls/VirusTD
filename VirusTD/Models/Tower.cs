@@ -142,6 +142,8 @@ namespace VirusTD.Models
 
 
 
+
+
         public bool ZombieIsWithinRange(Zombie zombie)
         {
             if ((zombie.X <= HighXRange && zombie.X >= LowXRange) && (zombie.Y <= HighYRange && zombie.Y >= LowYRange))
@@ -155,7 +157,7 @@ namespace VirusTD.Models
 
         public bool TowerIsWithinRange(Tower tower)
         {
-            if ((tower.X <= HighXRange && tower.X >= LowXRange) && (tower.Y <= HighYRange && tower.Y >= LowYRange))
+            if ((tower.X <= HighXRange+1 && tower.X >= LowXRange+1) && (tower.Y <= HighYRange+1 && tower.Y >= LowYRange+1))
             {
                 return true;
             }

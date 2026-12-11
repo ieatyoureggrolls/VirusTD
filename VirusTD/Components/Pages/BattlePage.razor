@@ -20,7 +20,7 @@ else
     <Grid @ref="gridRef" Width="30" Height="15" GridCells="@cells" />
 
     <div class="health-bars">
-    <p>Home Base Health: @gridRef?.homeBase?.Health</p>
+    <p class="health">Home Base Health: @gridRef?.homeBase?.Health</p>
 
     <div class="the-bar">
         
@@ -34,7 +34,7 @@ else
         <p>Wave: @currentWave</p>
         <p>Zombies spawned: @zombiesSpawned / @zombiesPerWave</p>
         <p>Active zombies: @ActiveZombies</p>
-        <p>Currency: @currency</p>
+        
 
 
 
@@ -166,6 +166,8 @@ else
         if (zombiesSpawned >= zombiesPerWave && ActiveZombies == 0)
         {
             currentState = GameState.Preparation;
+            gridRef.homeBase.gainMoney(20);
+            StateHasChanged();
 
         }    
     }
@@ -174,6 +176,8 @@ else
     {
         currentWave = 0;
         CureMeter = 0;
+        gridRef.homeBase.gainMoney(20);
+        StateHasChanged();
 
        
 
