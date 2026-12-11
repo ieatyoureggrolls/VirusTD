@@ -202,7 +202,7 @@ namespace VirusTD.Models
         public void CureInfection() 
         {
             Illness = 0;
-            Immunity += 2;
+            Immunity += 30;//was 2
             CheckInfected();
         }
         

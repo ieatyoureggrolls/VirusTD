@@ -25,7 +25,7 @@ namespace VirusTD.Components.Layout
         //tower cost
         private int TOWER_COST = 10;
         //sell reduction
-        private int SELL_REDUCTION = 4;
+        private int SELL_REDUCTION = 6;
 
         //is a property because it relies on an Inject
         private string mapDirectory => Path.Combine(Env.ContentRootPath, "Maps");

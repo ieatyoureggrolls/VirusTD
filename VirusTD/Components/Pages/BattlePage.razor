@@ -101,7 +101,7 @@ else
 
     private int VisibleCureMeter;
     private float CureMeter;
-    private float CureProgression = 0.25f;
+    private float CureProgression = 0.20f;//was .25
     private int currency;
     private GameState currentState = GameState.NotStarted;
     private int currentWave;
@@ -365,7 +365,7 @@ else
 
         if (CureMeter >= 10)
         {
-            CureMeter -= 10;
+            CureMeter -= 8;//was 10
             foreach (GridCell cell in towerCells) 
             {
                 if (cell.Occupant is Tower tower)
