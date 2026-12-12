@@ -15,6 +15,7 @@
     <button @onclick="() => SaveAsync(mapName)">Save Map</button>
     <button @onclick="() => SavePathAsync(mapName,pathCellLocationList)">Save Map path</button>
     <button @onclick="() => saveMapToDatabase(mapName)">Save Map to Database</button>
+    <button @onclick="() => Dal.saveMapAsync(mapName)">Save Map and path to database</button>
     <button @onclick="() => HorizontalPathSegment(pathCellLocationList, startCell, getEndPathHor(cells, startCell))">Horizontal Path Segment</button>
     <button @onclick="() => VerticalPathSegment(pathCellLocationList, startCell, getEndPathVer(cells, startCell))">Vertical Path Segment</button>
     <button @onclick="() => HorizontalPathSegmentReverse(pathCellLocationList, startCell, getEndPathHor(cells, startCell))">Horizontal Path Segment Reverse</button>
@@ -24,7 +25,7 @@
     <button @onclick="DisplayGridPath">Display Path Sequence</button>
 
 </div>
-<p>IzakSucks⁻¹   IzakThreatenedToTortureMeIfIDidNotMakeThis Copy and paste this is saving/overidding the map</p>
+
 
 @code {
 

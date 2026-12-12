@@ -31,7 +31,7 @@ namespace VirusTD
             set => health = Math.Max(0, value);
         }
 
-        public int Money { get; set; } = 0;
+        public int Money { get; set; } = 200;
 
         public bool alive => Health > 0;
 

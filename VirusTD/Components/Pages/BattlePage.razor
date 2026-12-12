@@ -118,6 +118,9 @@ else
     // Zombie Count
     private int ActiveZombies => cells.Cast<GridCell>().Count(c => c.Occupant is Zombie);
 
+    //Home base
+    private HomeBase homeBase { get; set; }
+
     private async Task StartWave()
     {
         if (currentState != GameState.Preparation) return;
@@ -166,7 +169,7 @@ else
         if (zombiesSpawned >= zombiesPerWave && ActiveZombies == 0)
         {
             currentState = GameState.Preparation;
-            gridRef.homeBase.gainMoney(20);
+            homeBase.gainMoney(20);
             StateHasChanged();
 
         }    
@@ -174,9 +177,10 @@ else
 
     private void StartGame()
     {
+        homeBase = gridRef.homeBase;
         currentWave = 0;
         CureMeter = 0;
-        gridRef.homeBase.gainMoney(20);
+        homeBase.gainMoney(20);
         StateHasChanged();
 
        
@@ -210,7 +214,7 @@ else
                 OneTurn(cells);
 
                 Debug.WriteLine($"homeBase.money = {currency}");
-                currency = gridRef.homeBase.Money;
+                currency = homeBase.Money;
                 StateHasChanged();
             });
         }
@@ -227,7 +231,7 @@ else
 
         ZombieTurn(GridCells);
 
-        if (gridRef.homeBase.Health <= 0)
+        if (homeBase.Health <= 0)
         {
             Playerloses();
             return;
@@ -250,7 +254,7 @@ else
         {
             PlayerWins();
         }
-        else if (gridRef.homeBase != null && gridRef.homeBase.Health <= 0)
+        else if (homeBase != null && homeBase.Health <= 0)
         {
             Playerloses();
         }
@@ -284,7 +288,7 @@ else
 
             if (atEnd)
             {
-                gridRef.homeBase.GetAttacked(10);
+                homeBase.GetAttacked(10);
             }
         }
 
@@ -296,7 +300,7 @@ else
         {
             if (cell.Occupant is Tower tower)
             {
-                tower.FindTarget(gridRef.homeBase); //Targeting system
+                tower.FindTarget(homeBase); //Targeting system
                 StateHasChanged();
 
             }

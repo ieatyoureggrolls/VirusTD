@@ -23,9 +23,9 @@ namespace VirusTD.Components.Layout
         [Inject] private IWebHostEnvironment Env { get; set; } = default!;
 
         //tower cost
-        private int TOWER_COST = 10;
+        private int TOWER_COST = 100;
         //sell reduction
-        private int SELL_REDUCTION = 6;
+        private int SELL_REDUCTION = 60;
 
         //is a property because it relies on an Inject
         private string mapDirectory => Path.Combine(Env.ContentRootPath, "Maps");
@@ -109,6 +109,7 @@ namespace VirusTD.Components.Layout
                 case "q":
                     AddOccupent(cell);
                     Debug.WriteLine("Add");
+
                     break;
                 case "e":
                     RemoveOccupent(cell);
@@ -170,14 +171,12 @@ namespace VirusTD.Components.Layout
             if (cell.Occupant != null) return;
 
 
-            if (cell.Type == CellType.Path)
-            {
-                AddZombie(cell, pathSequence);
-            }
-            else if (cell.Type == CellType.Buildable)
+            //i
+            if (cell.Type == CellType.Buildable)
             {
                 
                 AddTower(cell);
+                StateHasChanged();
             }
             Debug.WriteLine(cell.X + " " + cell.Y);
 
